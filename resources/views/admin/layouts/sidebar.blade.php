@@ -24,6 +24,12 @@
 
             <div class="sidebar-heading sidebar-m-t" id="sidebar-master">Master Data</div>
             <ul class="sidebar-menu">
+                <li class="sidebar-menu-item {{ $idh=='data-banner'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.banner.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">photo_library</i>
+                        <span class="sidebar-menu-text">Banner</span>
+                    </a>
+                </li>
                 <li class="sidebar-menu-item {{ $idh=='data-layanan'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>

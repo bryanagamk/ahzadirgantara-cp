@@ -35,6 +35,42 @@ Route::group(['middleware' => ['auth:admin']], function()
         ]);
     });
 
+    Route::group(['prefix' => 'data-banner'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'BannerController@index',
+            'as' => 'admin.banner.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'BannerController@get_datatable',
+            'as' => 'admin.banner.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'BannerController@create',
+            'as' => 'admin.banner.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'BannerController@store',
+            'as' => 'admin.banner.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'BannerController@edit',
+            'as' => 'admin.banner.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'BannerController@update',
+            'as' => 'admin.banner.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'BannerController@destroy',
+            'as' => 'admin.banner.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'BannerController@show',
+            'as' => 'admin.banner.view'
+        ]);
+    });
+
     Route::group(['prefix' => 'data-layanan'], function ()
     {
         Route::get('/', [
