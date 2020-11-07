@@ -1,0 +1,289 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::group(['middleware' => 'guest:admin'], function()
+{
+    Route::get('/login', [
+        'uses' => 'Auth\LoginController@showLoginForm',
+        'as' => 'admin.login'
+    ]);
+    Route::post('/login', [
+        'uses' => 'Auth\LoginController@login',
+        'as' => 'admin.login.post'
+    ]);
+});
+
+Route::group(['middleware' => ['auth:admin']], function()
+{
+    Route::get('/', [
+        'uses' => 'DashboardController@root',
+        'as' => 'admin.dashboard.root',
+    ]);
+    Route::get('/logout', [
+        'uses' => 'Auth\LoginController@logout',
+        'as' => 'admin.logout'
+    ]);
+    Route::get('dashboard', [
+        'uses' => 'DashboardController@index',
+        'as' => 'admin.dashboard.index',
+    ]);
+
+    Route::group(['prefix' => 'util'], function(){
+        Route::get('disk-info', [
+            'uses' => 'DashboardController@getDiskInfo',
+        ]);
+    });
+
+    Route::group(['prefix' => 'data-layanan'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'ServiceController@index',
+            'as' => 'admin.service.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'ServiceController@get_datatable',
+            'as' => 'admin.service.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'ServiceController@create',
+            'as' => 'admin.service.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'ServiceController@store',
+            'as' => 'admin.service.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'ServiceController@edit',
+            'as' => 'admin.service.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'ServiceController@update',
+            'as' => 'admin.service.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'ServiceController@destroy',
+            'as' => 'admin.service.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'ServiceController@show',
+            'as' => 'admin.service.view'
+        ]);
+    });
+
+    Route::group(['prefix' => 'data-portofolio'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'PortfolioController@index',
+            'as' => 'admin.portfolio.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'PortfolioController@get_datatable',
+            'as' => 'admin.portfolio.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'PortfolioController@create',
+            'as' => 'admin.portfolio.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'PortfolioController@store',
+            'as' => 'admin.portfolio.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'PortfolioController@edit',
+            'as' => 'admin.portfolio.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'PortfolioController@update',
+            'as' => 'admin.portfolio.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'PortfolioController@destroy',
+            'as' => 'admin.portfolio.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'PortfolioController@show',
+            'as' => 'admin.portfolio.view'
+        ]);
+    });
+
+    Route::group(['prefix' => 'data-tim'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'TeamController@index',
+            'as' => 'admin.team.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'TeamController@get_datatable',
+            'as' => 'admin.team.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'TeamController@create',
+            'as' => 'admin.team.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'TeamController@store',
+            'as' => 'admin.team.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'TeamController@edit',
+            'as' => 'admin.team.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'TeamController@update',
+            'as' => 'admin.team.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'TeamController@destroy',
+            'as' => 'admin.team.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'TeamController@show',
+            'as' => 'admin.team.view'
+        ]);
+    });
+
+    Route::group(['prefix' => 'data-admin'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'AdminController@index',
+            'as' => 'admin.admin.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'AdminController@get_datatable',
+            'as' => 'admin.admin.dt'
+        ]);
+        Route::get('/combo', [
+            'uses' => 'AdminController@combo',
+            'as' => 'admin.admin.combo'
+        ]);
+        Route::get('/add', [
+            'uses' => 'AdminController@create',
+            'as' => 'admin.admin.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'AdminController@store',
+            'as' => 'admin.admin.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'AdminController@edit',
+            'as' => 'admin.admin.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'AdminController@update',
+            'as' => 'admin.admin.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'AdminController@destroy',
+            'as' => 'admin.admin.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'AdminController@show',
+            'as' => 'admin.admin.view'
+        ]);
+    });
+
+    Route::group(['prefix' => 'data-penerima'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'RecipientController@index',
+            'as' => 'admin.recipient.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'RecipientController@get_datatable',
+            'as' => 'admin.recipient.dt'
+        ]);
+        Route::get('/combo', [
+            'uses' => 'RecipientController@combo',
+            'as' => 'admin.recipient.combo'
+        ]);
+        Route::get('/add', [
+            'uses' => 'RecipientController@create',
+            'as' => 'admin.recipient.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'RecipientController@store',
+            'as' => 'admin.recipient.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'RecipientController@edit',
+            'as' => 'admin.recipient.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'RecipientController@update',
+            'as' => 'admin.recipient.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'RecipientController@destroy',
+            'as' => 'admin.recipient.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'RecipientController@show',
+            'as' => 'admin.recipient.view'
+        ]);
+    });
+
+    Route::group(['prefix' => 'laporan-pesan'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'Laporan\PesanController@index',
+            'as' => 'admin.laporan.pesan.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'Laporan\PesanController@get_datatable',
+            'as' => 'admin.laporan.pesan.dt'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'Laporan\PesanController@destroy',
+            'as' => 'admin.laporan.pesan.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'Laporan\PesanController@show',
+            'as' => 'admin.laporan.pesan.view'
+        ]);
+    });
+
+    Route::group(['prefix' => 'cache-manager'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'CacheController@index',
+            'as' => 'admin.cache.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'CacheController@get_datatable',
+            'as' => 'admin.cache.dt'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'CacheController@destroy',
+            'as' => 'admin.cache.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'CacheController@show',
+            'as' => 'admin.cache.view'
+        ]);
+    });
+
+    Route::group(['prefix' => 'konfigurasi'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'ConfigController@index',
+            'as' => 'admin.config.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'ConfigController@get_datatable',
+            'as' => 'admin.config.dt'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'ConfigController@edit',
+            'as' => 'admin.config.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'ConfigController@update',
+            'as' => 'admin.config.update'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'ConfigController@show',
+            'as' => 'admin.config.view'
+        ]);
+    });
+});

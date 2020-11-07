@@ -1,0 +1,128 @@
+<div class="mdk-drawer js-mdk-drawer" id="default-drawer" data-align="start">
+    <div class="mdk-drawer__content">
+        <div class="d-flex align-items-center sidebar-p-a border-bottom sidebar-account">
+            <a href="{{ admin('') }}" class="flex d-flex align-items-center text-underline-0 text-body">
+                <span class="avatar mr-3">
+                    <img src="<?= "https://www.gravatar.com/avatar/" . md5(strtolower(trim(Auth::user()->email))) . "&s=40"; ?>" alt="avatar" class="avatar-img rounded-circle">
+                </span>
+                <span class="flex d-flex flex-column">
+                    <strong>{{ Auth::user()->nama }}</strong>
+                    <small class="text-muted text-uppercase">Admin</small>
+                </span>
+            </a>
+        </div>
+        <div class="sidebar sidebar-light sidebar-left simplebar" data-simplebar>
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-dashboard">Dashboard</div>
+            <ul class="sidebar-menu" id="components_menu">
+                <li class="sidebar-menu-item {{ $idh=='dashboard'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.dashboard.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">dashboard</i>
+                        <span class="sidebar-menu-text">Dashboard</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-master">Master Data</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item {{ $idh=='data-layanan'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>
+                        <span class="sidebar-menu-text">Layanan</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='data-tags'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>
+                        <span class="sidebar-menu-text">Tags</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='data-portofolio'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.portfolio.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">assignment</i>
+                        <span class="sidebar-menu-text">Portofolio</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='data-tim'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.team.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">contacts</i>
+                        <span class="sidebar-menu-text">Tim</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-report">Laporan</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item {{ $idh=='laporan-pesan'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.laporan.pesan.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">email</i>
+                        <span class="sidebar-menu-text">Pesan</span>
+                    </a>
+                </li>
+            </ul>
+            {{-- <div class="sidebar-heading sidebar-m-t" id="sidebar-laporan">Laporan-Laporan</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item {{ $app=='laporan-aplikasi'?'active open':'' }}" id="sidebar-laporan-aplikasi">
+                    <a class="sidebar-menu-button" data-toggle="collapse" href="#laporan_aplikasi">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">library_books</i>
+                        <span class="sidebar-menu-text">Laporan Aplikasi</span>
+                        <span class="ml-auto sidebar-menu-toggle-icon"></span>
+                    </a>
+                    <ul class="sidebar-submenu collapse {{ $app=='laporan-aplikasi'?'show':'' }}" id="laporan_aplikasi">
+                        <li class="sidebar-menu-item {{ $idh=='laporan-pendaftaran'?'active open':'' }}">
+                            <a class="sidebar-menu-button" href="{{ route('admin.laporan-pendaftaran.index') }}">
+                                <span class="sidebar-menu-text">
+                                    <i class="sidebar-menu-icon-child material-icons">library_books</i>
+                                    Laporan Pendaftaran
+                                </span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item {{ $idh=='laporan-tryout'?'active open':'' }}">
+                            <a class="sidebar-menu-button" href="{{ route('admin.laporan-tryout.index') }}">
+                                <span class="sidebar-menu-text">
+                                    <i class="sidebar-menu-icon-child material-icons">library_books</i>
+                                    Laporan Hasil Tryout
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul> --}}
+
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-utilitas">Utilitas</div>
+            <ul class="sidebar-menu" id="utilitas_menu">
+                <li class="sidebar-menu-item {{ $idh=='data-admin'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.admin.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">lock</i>
+                        <span class="sidebar-menu-text">Admin</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='cache-manager'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.cache.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">save</i>
+                        <span class="sidebar-menu-text">Cache Manager</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='konfigurasi'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.config.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">build</i>
+                        <span class="sidebar-menu-text">Konfigurasi</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='data-penerima'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.recipient.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">class</i>
+                        <span class="sidebar-menu-text">Penerima Email</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a class="sidebar-menu-button" href="{{ route('admin.logout') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">close</i>
+                        <span class="sidebar-menu-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-heading" style="padding-top: 50px">&nbsp;</div>
+        </div>
+    </div>
+</div>
