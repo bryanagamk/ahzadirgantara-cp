@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Helpers\Reinvent\Reinvent;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Yajra\DataTables\Facades\DataTables;
@@ -35,7 +33,7 @@ class ServiceController extends Controller
     {
         $model = Service::select([
             '*',
-        ]);
+        ])->oldest();
         $dt = DataTables::of($model);
 
         return $dt->make(true);
@@ -59,39 +57,17 @@ class ServiceController extends Controller
         $object = $request->only([
             'service',
             'desc',
-            'icon'
         ]);
 
         Validator::make($object, [
             'service' => 'required|unique:tbl_service',
             'desc' => 'required',
-            'icon' => 'required',
         ])->validate();
 
-        $filename = '';
-        $guid = Str::uuid();
-        if ($request->file('icon')) {
-            try {
-                $filename = Reinvent::upload(
-                    $request->file('icon'),
-                    'images/service',
-                    $guid,
-                    512,
-                    512
-                );
-            } catch (\Throwable $th) {
-                dd($th);
-                return redirect()->back()->withErrors([
-                    'icon' => 'Terjadi kesalahan ketika menyimpan file icon'
-                ])->withInput($request->all());
-            }
-        }
-
         Service::create([
-            'guid_service' => $guid,
+            'guid_service' => Str::uuid(),
             'service' => $request->service,
             'desc' => $request->desc,
-            'icon' => $filename,
         ]);
 
         return redirect()->route('admin.service.index', ['input_status' => 'success']);
@@ -141,7 +117,6 @@ class ServiceController extends Controller
         $object = $request->only([
             'service',
             'desc',
-            'icon'
         ]);
 
         Validator::make($object, [
@@ -150,23 +125,6 @@ class ServiceController extends Controller
         ])->validate();
 
         $service = Service::where('guid_service', $id)->first();
-        if ($request->file('icon')) {
-            Reinvent::delete('images/service/'.$service->icon);
-            try {
-                $service->icon = Reinvent::upload(
-                    $request->file('icon'),
-                    'images/service',
-                    $service->guid_service,
-                    512,
-                    512
-                );
-            } catch (\Throwable $th) {
-                dd($th);
-                return redirect()->back()->withErrors([
-                    'icon' => 'Terjadi kesalahan ketika menyimpan file icon'
-                ])->withInput($request->all());
-            }
-        }
         $service->service = $request->service;
         $service->desc = $request->desc;
         $service->save();
@@ -178,7 +136,6 @@ class ServiceController extends Controller
     {
         if ($request->ajax()) {
             $service = Service::where('guid_service', $request->id)->first();
-            Reinvent::delete('images/service/'.$service->icon);
             if ($service->delete()) {
                 $data = [
                     'status' => 200,

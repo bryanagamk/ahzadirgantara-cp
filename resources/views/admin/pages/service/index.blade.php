@@ -70,10 +70,6 @@
                             <td id="v3"></td>
                         </tr>
                         <tr>
-                            <th>Icon</th>
-                            <td id="v4"></td>
-                        </tr>
-                        <tr>
                             <th>Created At</th>
                             <td id="vcreated"></td>
                         </tr>
@@ -127,7 +123,10 @@
             },
             {
                 targets: [2],
-                data: "desc"
+                data: "desc",
+                render: function(data){
+                    return $("<div/>").html(data).text();
+                }
             },
             {
                 targets: [3],
@@ -154,7 +153,6 @@
                         $('#v1').html(res.data.guid_service);
                         $('#v2').html(res.data.service);
                         $('#v3').html(res.data.desc);
-                        $('#v4').html('<img src="/storage/images/service/'+res.data.icon+'" style="height: 200px">');
                         $('#vcreated').html(res.data.created_at);
                         $('#vupdated').html(res.data.updated_at);
                         $('#viewModal').modal('show');
