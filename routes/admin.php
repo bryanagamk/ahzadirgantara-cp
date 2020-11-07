@@ -107,6 +107,42 @@ Route::group(['middleware' => ['auth:admin']], function()
         ]);
     });
 
+    Route::group(['prefix' => 'data-customer'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'CustomerController@index',
+            'as' => 'admin.customer.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'CustomerController@get_datatable',
+            'as' => 'admin.customer.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'CustomerController@create',
+            'as' => 'admin.customer.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'CustomerController@store',
+            'as' => 'admin.customer.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'CustomerController@edit',
+            'as' => 'admin.customer.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'CustomerController@update',
+            'as' => 'admin.customer.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'CustomerController@destroy',
+            'as' => 'admin.customer.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'CustomerController@show',
+            'as' => 'admin.customer.view'
+        ]);
+    });
+
     Route::group(['prefix' => 'data-portofolio'], function ()
     {
         Route::get('/', [

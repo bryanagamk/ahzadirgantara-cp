@@ -32,11 +32,17 @@
                 </li>
                 <li class="sidebar-menu-item {{ $idh=='data-layanan'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">card_membership</i>
                         <span class="sidebar-menu-text">Layanan</span>
                     </a>
                 </li>
-                <li class="sidebar-menu-item {{ $idh=='data-tags'?'active open':'' }}">
+                <li class="sidebar-menu-item {{ $idh=='data-pelanggan'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.customer.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">account_box</i>
+                        <span class="sidebar-menu-text">Pelanggan</span>
+                    </a>
+                </li>
+                {{-- <li class="sidebar-menu-item {{ $idh=='data-tags'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>
                         <span class="sidebar-menu-text">Tags</span>
@@ -53,10 +59,10 @@
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">contacts</i>
                         <span class="sidebar-menu-text">Tim</span>
                     </a>
-                </li>
+                </li> --}}
             </ul>
 
-            <div class="sidebar-heading sidebar-m-t" id="sidebar-report">Laporan</div>
+            {{-- <div class="sidebar-heading sidebar-m-t" id="sidebar-report">Laporan</div>
             <ul class="sidebar-menu">
                 <li class="sidebar-menu-item {{ $idh=='laporan-pesan'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.laporan.pesan.index') }}">
@@ -64,7 +70,7 @@
                         <span class="sidebar-menu-text">Pesan</span>
                     </a>
                 </li>
-            </ul>
+            </ul> --}}
             {{-- <div class="sidebar-heading sidebar-m-t" id="sidebar-laporan">Laporan-Laporan</div>
             <ul class="sidebar-menu">
                 <li class="sidebar-menu-item {{ $app=='laporan-aplikasi'?'active open':'' }}" id="sidebar-laporan-aplikasi">

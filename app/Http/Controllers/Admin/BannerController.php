@@ -60,7 +60,7 @@ class BannerController extends Controller
             'img',
             'index'
         ]);
-        // dd($request->all());
+
         Validator::make($object, [
             'banner' => 'required',
             'img' => 'required',
