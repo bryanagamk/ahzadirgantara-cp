@@ -6,7 +6,7 @@ use App\Models\Config;
 use Closure;
 use Illuminate\Support\Facades\Cache;
 
-class DefaultConfigurations
+class DefaultConfiguration
 {
     public function handle($request, Closure $next)
     {
