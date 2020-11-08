@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use UniSharp\LaravelFilemanager\Lfm;
 
 Route::group(['middleware' => 'guest:admin'], function()
 {
@@ -28,6 +29,10 @@ Route::group(['middleware' => ['auth:admin']], function()
         'uses' => 'DashboardController@index',
         'as' => 'admin.dashboard.index',
     ]);
+
+    Route::group(['prefix' => 'filemanager'], function () {
+        Lfm::routes();
+    });
 
     Route::group(['prefix' => 'util'], function(){
         Route::get('disk-info', [
@@ -141,6 +146,68 @@ Route::group(['middleware' => ['auth:admin']], function()
             'uses' => 'CustomerController@show',
             'as' => 'admin.customer.view'
         ]);
+    });
+
+    Route::group(['prefix' => 'data-pengalaman'], function ()
+    {
+        Route::group(['prefix' => 'tags'], function ()
+        {
+            Route::get('/', [
+                'uses' => 'ExperienceTagsController@index',
+                'as' => 'admin.experience-tags.index'
+            ]);
+            Route::get('/datatable', [
+                'uses' => 'ExperienceTagsController@get_datatable',
+                'as' => 'admin.experience-tags.dt'
+            ]);
+            Route::get('/edit/{id}', [
+                'uses' => 'ExperienceTagsController@edit',
+                'as' => 'admin.experience-tags.edit'
+            ]);
+            Route::post('/update/{id}', [
+                'uses' => 'ExperienceTagsController@update',
+                'as' => 'admin.experience-tags.update'
+            ]);
+            Route::post('/delete', [
+                'uses' => 'ExperienceTagsController@destroy',
+                'as' => 'admin.experience-tags.delete'
+            ]);
+        });
+        Route::group(['prefix' => 'pengalaman'], function ()
+        {
+            Route::get('/', [
+                'uses' => 'ExperienceController@index',
+                'as' => 'admin.experience.index'
+            ]);
+            Route::get('/datatable', [
+                'uses' => 'ExperienceController@get_datatable',
+                'as' => 'admin.experience.dt'
+            ]);
+            Route::get('/add', [
+                'uses' => 'ExperienceController@create',
+                'as' => 'admin.experience.add'
+            ]);
+            Route::post('/store', [
+                'uses' => 'ExperienceController@store',
+                'as' => 'admin.experience.store'
+            ]);
+            Route::get('/edit/{id}', [
+                'uses' => 'ExperienceController@edit',
+                'as' => 'admin.experience.edit'
+            ]);
+            Route::post('/update/{id}', [
+                'uses' => 'ExperienceController@update',
+                'as' => 'admin.experience.update'
+            ]);
+            Route::post('/delete', [
+                'uses' => 'ExperienceController@destroy',
+                'as' => 'admin.experience.delete'
+            ]);
+            Route::get('/view/{id}', [
+                'uses' => 'ExperienceController@show',
+                'as' => 'admin.experience.view'
+            ]);
+        });
     });
 
     Route::group(['prefix' => 'data-portofolio'], function ()

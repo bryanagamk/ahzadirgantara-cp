@@ -42,6 +42,25 @@
                         <span class="sidebar-menu-text">Pelanggan</span>
                     </a>
                 </li>
+                <li class="sidebar-menu-item {{ strpos($idh, 'data-pengalaman')!==false?'active open':'' }}">
+                    <a class="sidebar-menu-button" data-toggle="collapse" href="#pengalaman_menu">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">assessment</i>
+                        <span class="sidebar-menu-text">Pengalaman</span>
+                        <span class="ml-auto sidebar-menu-toggle-icon"></span>
+                    </a>
+                    <ul class="sidebar-submenu collapse" id="pengalaman_menu">
+                        <li class="sidebar-menu-item {{ $idh=='data-pengalaman/tags'?'active':'' }}">
+                            <a class="sidebar-menu-button" href="{{ route('admin.experience-tags.index') }}">
+                                <span class="sidebar-menu-text">Tags</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item {{ $idh=='data-pengalaman/pengalaman'?'active':'' }}">
+                            <a class="sidebar-menu-button" href="{{ route('admin.experience.index') }}">
+                                <span class="sidebar-menu-text">Pengalaman</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
                 {{-- <li class="sidebar-menu-item {{ $idh=='data-tags'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>
