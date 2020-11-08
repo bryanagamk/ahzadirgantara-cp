@@ -61,6 +61,12 @@
                         </li>
                     </ul>
                 </li>
+                <li class="sidebar-menu-item {{ $idh=='data-persetujuan'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.approval.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">check_circle</i>
+                        <span class="sidebar-menu-text">Persetujuan</span>
+                    </a>
+                </li>
                 {{-- <li class="sidebar-menu-item {{ $idh=='data-tags'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>

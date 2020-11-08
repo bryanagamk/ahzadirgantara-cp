@@ -210,6 +210,42 @@ Route::group(['middleware' => ['auth:admin']], function()
         });
     });
 
+    Route::group(['prefix' => 'data-persetujuan'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'ApprovalController@index',
+            'as' => 'admin.approval.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'ApprovalController@get_datatable',
+            'as' => 'admin.approval.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'ApprovalController@create',
+            'as' => 'admin.approval.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'ApprovalController@store',
+            'as' => 'admin.approval.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'ApprovalController@edit',
+            'as' => 'admin.approval.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'ApprovalController@update',
+            'as' => 'admin.approval.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'ApprovalController@destroy',
+            'as' => 'admin.approval.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'ApprovalController@show',
+            'as' => 'admin.approval.view'
+        ]);
+    });
+
     Route::group(['prefix' => 'data-portofolio'], function ()
     {
         Route::get('/', [

@@ -37,7 +37,9 @@ class FileHelper
         $time = Carbon::now();
         $extension = $file->getClientOriginalExtension();
         $filename = Str::slug($name).'-'.date_format($time, 'd').rand(1, 9).date_format($time, 'h').'.'.$extension;
-        $file->move(public_path($dir), $filename);
+        $location = $dir.'/'.$filename;
+
+        $up = Storage::disk(config('filesystem.default'))->put($location, File::get($file->getRealPath()));
 
         return $filename;
     }
