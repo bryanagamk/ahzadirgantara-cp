@@ -246,6 +246,118 @@ Route::group(['middleware' => ['auth:admin']], function()
         ]);
     });
 
+    Route::group(['prefix' => 'tentang-kami', 'namespace' => 'About'], function ()
+    {
+        Route::group(['prefix' => 'tentang'], function ()
+        {
+            Route::get('/', [
+                'uses' => 'AboutController@index',
+                'as' => 'admin.about.index'
+            ]);
+            Route::get('/datatable', [
+                'uses' => 'AboutController@get_datatable',
+                'as' => 'admin.about.dt'
+            ]);
+            Route::get('/edit/{id}', [
+                'uses' => 'AboutController@edit',
+                'as' => 'admin.about.edit'
+            ]);
+            Route::post('/update/{id}', [
+                'uses' => 'AboutController@update',
+                'as' => 'admin.about.update'
+            ]);
+        });
+        Route::group(['prefix' => 'visi-misi'], function()
+        {
+            Route::get('/', [
+                'uses' => 'VisionMissionController@index',
+                'as' => 'admin.about-vms.index'
+            ]);
+            Route::get('/datatable', [
+                'uses' => 'VisionMissionController@get_datatable',
+                'as' => 'admin.about-vms.dt'
+            ]);
+            Route::get('/add', [
+                'uses' => 'VisionMissionController@create',
+                'as' => 'admin.about-vms.add'
+            ]);
+            Route::post('/store', [
+                'uses' => 'VisionMissionController@store',
+                'as' => 'admin.about-vms.store'
+            ]);
+            Route::get('/edit/{id}', [
+                'uses' => 'VisionMissionController@edit',
+                'as' => 'admin.about-vms.edit'
+            ]);
+            Route::post('/update/{id}', [
+                'uses' => 'VisionMissionController@update',
+                'as' => 'admin.about-vms.update'
+            ]);
+            Route::post('/delete', [
+                'uses' => 'VisionMissionController@destroy',
+                'as' => 'admin.about-vms.delete'
+            ]);
+            Route::get('/view/{id}', [
+                'uses' => 'VisionMissionController@show',
+                'as' => 'admin.about-vms.view'
+            ]);
+        });
+        Route::group(['prefix' => 'lapisan-bisnis'], function()
+        {
+            Route::get('/', [
+                'uses' => 'LiningBusinessController@index',
+                'as' => 'admin.about-lining.index'
+            ]);
+            Route::get('/datatable', [
+                'uses' => 'LiningBusinessController@get_datatable',
+                'as' => 'admin.about-lining.dt'
+            ]);
+            Route::get('/edit/{id}', [
+                'uses' => 'LiningBusinessController@edit',
+                'as' => 'admin.about-lining.edit'
+            ]);
+            Route::post('/update/{id}', [
+                'uses' => 'LiningBusinessController@update',
+                'as' => 'admin.about-lining.update'
+            ]);
+        });
+        Route::group(['prefix' => 'nilai-perusahaan'], function()
+        {
+            Route::get('/', [
+                'uses' => 'ValuesController@index',
+                'as' => 'admin.about-value.index'
+            ]);
+            Route::get('/datatable', [
+                'uses' => 'ValuesController@get_datatable',
+                'as' => 'admin.about-value.dt'
+            ]);
+            Route::get('/add', [
+                'uses' => 'ValuesController@create',
+                'as' => 'admin.about-value.add'
+            ]);
+            Route::post('/store', [
+                'uses' => 'ValuesController@store',
+                'as' => 'admin.about-value.store'
+            ]);
+            Route::get('/edit/{id}', [
+                'uses' => 'ValuesController@edit',
+                'as' => 'admin.about-value.edit'
+            ]);
+            Route::post('/update/{id}', [
+                'uses' => 'ValuesController@update',
+                'as' => 'admin.about-value.update'
+            ]);
+            Route::post('/delete', [
+                'uses' => 'ValuesController@destroy',
+                'as' => 'admin.about-value.delete'
+            ]);
+            Route::get('/view/{id}', [
+                'uses' => 'ValuesController@show',
+                'as' => 'admin.about-value.view'
+            ]);
+        });
+    });
+
     Route::group(['prefix' => 'data-portofolio'], function ()
     {
         Route::get('/', [

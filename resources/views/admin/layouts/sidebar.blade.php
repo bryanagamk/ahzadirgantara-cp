@@ -63,67 +63,40 @@
                 </li>
                 <li class="sidebar-menu-item {{ $idh=='data-persetujuan'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.approval.index') }}">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">check_circle</i>
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">check_box</i>
                         <span class="sidebar-menu-text">Persetujuan</span>
                     </a>
                 </li>
-                {{-- <li class="sidebar-menu-item {{ $idh=='data-tags'?'active open':'' }}">
-                    <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>
-                        <span class="sidebar-menu-text">Tags</span>
-                    </a>
-                </li>
-                <li class="sidebar-menu-item {{ $idh=='data-portofolio'?'active open':'' }}">
-                    <a class="sidebar-menu-button" href="{{ route('admin.portfolio.index') }}">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">assignment</i>
-                        <span class="sidebar-menu-text">Portofolio</span>
-                    </a>
-                </li>
-                <li class="sidebar-menu-item {{ $idh=='data-tim'?'active open':'' }}">
-                    <a class="sidebar-menu-button" href="{{ route('admin.team.index') }}">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">contacts</i>
-                        <span class="sidebar-menu-text">Tim</span>
-                    </a>
-                </li> --}}
-            </ul>
-
-            {{-- <div class="sidebar-heading sidebar-m-t" id="sidebar-report">Laporan</div>
-            <ul class="sidebar-menu">
-                <li class="sidebar-menu-item {{ $idh=='laporan-pesan'?'active open':'' }}">
-                    <a class="sidebar-menu-button" href="{{ route('admin.laporan.pesan.index') }}">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">email</i>
-                        <span class="sidebar-menu-text">Pesan</span>
-                    </a>
-                </li>
-            </ul> --}}
-            {{-- <div class="sidebar-heading sidebar-m-t" id="sidebar-laporan">Laporan-Laporan</div>
-            <ul class="sidebar-menu">
-                <li class="sidebar-menu-item {{ $app=='laporan-aplikasi'?'active open':'' }}" id="sidebar-laporan-aplikasi">
-                    <a class="sidebar-menu-button" data-toggle="collapse" href="#laporan_aplikasi">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">library_books</i>
-                        <span class="sidebar-menu-text">Laporan Aplikasi</span>
+                <li class="sidebar-menu-item {{ strpos($idh, 'tentang-kami')!==false?'active open':'' }}">
+                    <a class="sidebar-menu-button" data-toggle="collapse" href="#tentang_menu">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">info</i>
+                        <span class="sidebar-menu-text">Tentang Kami</span>
                         <span class="ml-auto sidebar-menu-toggle-icon"></span>
                     </a>
-                    <ul class="sidebar-submenu collapse {{ $app=='laporan-aplikasi'?'show':'' }}" id="laporan_aplikasi">
-                        <li class="sidebar-menu-item {{ $idh=='laporan-pendaftaran'?'active open':'' }}">
-                            <a class="sidebar-menu-button" href="{{ route('admin.laporan-pendaftaran.index') }}">
-                                <span class="sidebar-menu-text">
-                                    <i class="sidebar-menu-icon-child material-icons">library_books</i>
-                                    Laporan Pendaftaran
-                                </span>
+                    <ul class="sidebar-submenu collapse" id="tentang_menu">
+                        <li class="sidebar-menu-item {{ $idh=='tentang-kami/tentang'?'active':'' }}">
+                            <a class="sidebar-menu-button" href="{{ route('admin.about.index') }}">
+                                <span class="sidebar-menu-text">Tentang</span>
                             </a>
                         </li>
-                        <li class="sidebar-menu-item {{ $idh=='laporan-tryout'?'active open':'' }}">
-                            <a class="sidebar-menu-button" href="{{ route('admin.laporan-tryout.index') }}">
-                                <span class="sidebar-menu-text">
-                                    <i class="sidebar-menu-icon-child material-icons">library_books</i>
-                                    Laporan Hasil Tryout
-                                </span>
+                        <li class="sidebar-menu-item {{ $idh=='tentang-kami/visi-misi'?'active':'' }}">
+                            <a class="sidebar-menu-button" href="{{ route('admin.about-vms.index') }}">
+                                <span class="sidebar-menu-text">Visi & Misi</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item {{ $idh=='tentang-kami/lapisan-bisnis'?'active':'' }}">
+                            <a class="sidebar-menu-button" href="{{ route('admin.about-lining.index') }}">
+                                <span class="sidebar-menu-text">Lapisan Bisnis</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-menu-item {{ $idh=='tentang-kami/nilai-perusahaan'?'active':'' }}">
+                            <a class="sidebar-menu-button" href="{{ route('admin.about-value.index') }}">
+                                <span class="sidebar-menu-text">Nilai Perusahaan</span>
                             </a>
                         </li>
                     </ul>
                 </li>
-            </ul> --}}
+            </ul>
 
             <div class="sidebar-heading sidebar-m-t" id="sidebar-utilitas">Utilitas</div>
             <ul class="sidebar-menu" id="utilitas_menu">
