@@ -22,7 +22,7 @@
                 </li>
             </ul>
 
-            <div class="sidebar-heading sidebar-m-t" id="sidebar-master">Master Data</div>
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-master">Home</div>
             <ul class="sidebar-menu">
                 <li class="sidebar-menu-item {{ $idh=='data-banner'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.banner.index') }}">
@@ -34,6 +34,12 @@
                     <a class="sidebar-menu-button" href="{{ route('admin.service.index') }}">
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">card_membership</i>
                         <span class="sidebar-menu-text">Layanan</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='data-kenapa-memilih'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.why.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">event_seat</i>
+                        <span class="sidebar-menu-text">Kenapa Memilih</span>
                     </a>
                 </li>
                 <li class="sidebar-menu-item {{ $idh=='data-pelanggan'?'active open':'' }}">

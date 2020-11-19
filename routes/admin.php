@@ -112,6 +112,42 @@ Route::group(['middleware' => ['auth:admin']], function()
         ]);
     });
 
+    Route::group(['prefix' => 'data-kenapa-memilih'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'WhyChooseController@index',
+            'as' => 'admin.why.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'WhyChooseController@get_datatable',
+            'as' => 'admin.why.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'WhyChooseController@create',
+            'as' => 'admin.why.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'WhyChooseController@store',
+            'as' => 'admin.why.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'WhyChooseController@edit',
+            'as' => 'admin.why.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'WhyChooseController@update',
+            'as' => 'admin.why.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'WhyChooseController@destroy',
+            'as' => 'admin.why.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'WhyChooseController@show',
+            'as' => 'admin.why.view'
+        ]);
+    });
+
     Route::group(['prefix' => 'data-customer'], function ()
     {
         Route::get('/', [
