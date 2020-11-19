@@ -681,4 +681,24 @@ Route::group(['middleware' => ['auth:admin']], function()
             'as' => 'admin.config.view'
         ]);
     });
+
+    Route::group(['prefix' => 'data-pesan'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'MessageController@index',
+            'as' => 'admin.message.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'MessageController@get_datatable',
+            'as' => 'admin.message.dt'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'MessageController@destroy',
+            'as' => 'admin.message.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'MessageController@show',
+            'as' => 'admin.message.view'
+        ]);
+    });
 });

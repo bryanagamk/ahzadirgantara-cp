@@ -123,6 +123,16 @@
                 </li>
             </ul>
 
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-contact">Contact</div>
+            <ul class="sidebar-menu" id="components_menu">
+                <li class="sidebar-menu-item {{ $idh=='data-pesan'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.message.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">email</i>
+                        <span class="sidebar-menu-text">Pesan</span>
+                    </a>
+                </li>
+            </ul>
+
             <div class="sidebar-heading sidebar-m-t" id="sidebar-utilitas">Utilitas</div>
             <ul class="sidebar-menu" id="utilitas_menu">
                 <li class="sidebar-menu-item {{ $idh=='data-admin'?'active open':'' }}">
