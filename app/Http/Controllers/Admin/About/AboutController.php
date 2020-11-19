@@ -14,7 +14,7 @@ class AboutController extends Controller
 {
     private $title = 'Tentang Kami';
     private $subtitle = 'Data tentang kami';
-    private $app = 'master';
+    private $app = 'about';
     private $idh = 'tentang-kami/tentang';
 
     public function index()

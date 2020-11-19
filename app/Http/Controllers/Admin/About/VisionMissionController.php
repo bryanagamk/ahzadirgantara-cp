@@ -14,7 +14,7 @@ class VisionMissionController extends Controller
 {
     private $title = 'Visi dan Misi';
     private $subtitle = 'Data visi dan misi perusahaan';
-    private $app = 'master';
+    private $app = 'about';
     private $idh = 'tentang-kami/visi-misi';
 
     public function index()

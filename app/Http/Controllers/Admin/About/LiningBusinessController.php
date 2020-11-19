@@ -14,7 +14,7 @@ class LiningBusinessController extends Controller
 {
     private $title = 'Lapisan Bisnis';
     private $subtitle = 'Informasi lapisan bisnis perusahaan';
-    private $app = 'master';
+    private $app = 'about';
     private $idh = 'tentang-kami/lapisan-bisnis';
 
     public function index()

@@ -14,7 +14,7 @@ class ApprovalController extends Controller
 {
     private $title = 'Data Persetujuan';
     private $subtitle = 'Data Persetujuan';
-    private $app = 'master';
+    private $app = 'license';
     private $idh = 'data-persetujuan';
 
     public function index()

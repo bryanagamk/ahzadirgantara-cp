@@ -14,7 +14,7 @@ class ValuesController extends Controller
 {
     private $title = 'Nilai-Nilai Perusahaan';
     private $subtitle = 'Data nilai yang dianut perusahaan';
-    private $app = 'master';
+    private $app = 'about';
     private $idh = 'tentang-kami/nilai-perusahaan';
 
     public function index()

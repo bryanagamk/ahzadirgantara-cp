@@ -67,40 +67,59 @@
                         </li>
                     </ul>
                 </li>
+            </ul>
+
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-about">About</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item {{ $idh=='tentang-kami/tentang'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.about.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">info</i>
+                        <span class="sidebar-menu-text">Tentang Kami</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='tentang-kami/visi-misi'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.about-vms.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">adjust</i>
+                        <span class="sidebar-menu-text">Visi & Misi</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='tentang-kami/lapisan-bisnis'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.about-lining.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>
+                        <span class="sidebar-menu-text">Lapisan Bisnis</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='tentang-kami/nilai-perusahaan'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.about-value.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">data_usage</i>
+                        <span class="sidebar-menu-text">Nilai Perusahaan</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-license">Licese</div>
+            <ul class="sidebar-menu">
                 <li class="sidebar-menu-item {{ $idh=='data-persetujuan'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.approval.index') }}">
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">check_box</i>
                         <span class="sidebar-menu-text">Persetujuan</span>
                     </a>
                 </li>
-                <li class="sidebar-menu-item {{ strpos($idh, 'tentang-kami')!==false?'active open':'' }}">
-                    <a class="sidebar-menu-button" data-toggle="collapse" href="#tentang_menu">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">info</i>
-                        <span class="sidebar-menu-text">Tentang Kami</span>
-                        <span class="ml-auto sidebar-menu-toggle-icon"></span>
+            </ul>
+
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-facilities">Facilities</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-menu-item {{ $idh=='data-peralatan'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.tools.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">build</i>
+                        <span class="sidebar-menu-text">Peralatan</span>
                     </a>
-                    <ul class="sidebar-submenu collapse" id="tentang_menu">
-                        <li class="sidebar-menu-item {{ $idh=='tentang-kami/tentang'?'active':'' }}">
-                            <a class="sidebar-menu-button" href="{{ route('admin.about.index') }}">
-                                <span class="sidebar-menu-text">Tentang</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-menu-item {{ $idh=='tentang-kami/visi-misi'?'active':'' }}">
-                            <a class="sidebar-menu-button" href="{{ route('admin.about-vms.index') }}">
-                                <span class="sidebar-menu-text">Visi & Misi</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-menu-item {{ $idh=='tentang-kami/lapisan-bisnis'?'active':'' }}">
-                            <a class="sidebar-menu-button" href="{{ route('admin.about-lining.index') }}">
-                                <span class="sidebar-menu-text">Lapisan Bisnis</span>
-                            </a>
-                        </li>
-                        <li class="sidebar-menu-item {{ $idh=='tentang-kami/nilai-perusahaan'?'active':'' }}">
-                            <a class="sidebar-menu-button" href="{{ route('admin.about-value.index') }}">
-                                <span class="sidebar-menu-text">Nilai Perusahaan</span>
-                            </a>
-                        </li>
-                    </ul>
+                </li>
+                <li class="sidebar-menu-item {{ $idh=='data-fasilitas'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.facility.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">desktop_mac</i>
+                        <span class="sidebar-menu-text">Fasilitas</span>
+                    </a>
                 </li>
             </ul>
 

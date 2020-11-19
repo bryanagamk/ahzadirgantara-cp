@@ -184,6 +184,78 @@ Route::group(['middleware' => ['auth:admin']], function()
         ]);
     });
 
+    Route::group(['prefix' => 'data-peralatan'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'ToolsController@index',
+            'as' => 'admin.tools.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'ToolsController@get_datatable',
+            'as' => 'admin.tools.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'ToolsController@create',
+            'as' => 'admin.tools.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'ToolsController@store',
+            'as' => 'admin.tools.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'ToolsController@edit',
+            'as' => 'admin.tools.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'ToolsController@update',
+            'as' => 'admin.tools.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'ToolsController@destroy',
+            'as' => 'admin.tools.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'ToolsController@show',
+            'as' => 'admin.tools.view'
+        ]);
+    });
+
+    Route::group(['prefix' => 'data-fasilitas'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'FacilityController@index',
+            'as' => 'admin.facility.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'FacilityController@get_datatable',
+            'as' => 'admin.facility.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'FacilityController@create',
+            'as' => 'admin.facility.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'FacilityController@store',
+            'as' => 'admin.facility.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'FacilityController@edit',
+            'as' => 'admin.facility.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'FacilityController@update',
+            'as' => 'admin.facility.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'FacilityController@destroy',
+            'as' => 'admin.facility.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'FacilityController@show',
+            'as' => 'admin.facility.view'
+        ]);
+    });
+
     Route::group(['prefix' => 'data-pengalaman'], function ()
     {
         Route::group(['prefix' => 'tags'], function ()
