@@ -134,7 +134,7 @@
                                         </div>
                                         <small class="text-muted">{{ $dt->faktur }} | <b>{{ $dt->status==1?'Belum Bayar':'Sudah Bayar' }}</small>
                                     </div>
-                                    <div>{{ Reinvent::toRupiah($dt->total) }}</b></div>
+                                    <div>{{ FileHelper::toRupiah($dt->total) }}</b></div>
                                     <i class="material-icons icon-muted ml-3">arrow_forward</i>
                                 </a>
                                 @endforeach
@@ -158,7 +158,7 @@
                                         </div>
                                         <small class="text-muted">{{ $dt->tgl_event_from }} | <b>{{ $dt->flag_event==0?'Belum Bayar':'Sudah Bayar' }}</small>
                                     </div>
-                                    <div>{{ Reinvent::toRupiah($dt->harga_paket) }}</b></div>
+                                    <div>{{ FileHelper::toRupiah($dt->harga_paket) }}</b></div>
                                     <i class="material-icons icon-muted ml-3">arrow_forward</i>
                                 </a>
                                 @endforeach
@@ -182,7 +182,7 @@
                                         </div>
                                         <small class="text-muted">{{ $dt->nama_user }} | <b>{{ $dt->flag==0?'Belum Bayar':'Sudah Bayar' }}</small>
                                     </div>
-                                    <div>{{ Reinvent::toRupiah($dt->harga) }}</b></div>
+                                    <div>{{ FileHelper::toRupiah($dt->harga) }}</b></div>
                                     <i class="material-icons icon-muted ml-3">arrow_forward</i>
                                 </a>
                                 @endforeach
@@ -230,7 +230,7 @@
                                         </div>
                                         <small class="text-muted">{{ $dt->nama_event }} | <b>{{ $dt->flag_bayar==0?'Belum Bayar':'Sudah Bayar' }}</small>
                                     </div>
-                                    <div>{{ Reinvent::toRupiah(250000) }}</b></div>
+                                    <div>{{ FileHelper::toRupiah(250000) }}</b></div>
                                     <i class="material-icons icon-muted ml-3">arrow_forward</i>
                                 </a>
                                 @endforeach

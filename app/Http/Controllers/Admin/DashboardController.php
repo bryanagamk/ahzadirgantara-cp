@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Config;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\Process\Exception\ProcessFailedException;
 use Symfony\Component\Process\Process;
@@ -21,13 +23,7 @@ class DashboardController extends Controller
 
     public function index()
     {
-        $count = [
-            // 'service' => DB::table('tbl_service')->count(),
-            // 'portfolio' => DB::table('tbl_portfolio')->count(),
-            // 'team' => DB::table('tbl_team')->count(),
-            // 'message' => DB::table('tbl_message')->count(),
-            // 'recipient' => DB::table('tbl_recipient')->count(),
-        ];
+        $count = [];
 
         $data = [
             'app' => $this->app,
@@ -42,7 +38,9 @@ class DashboardController extends Controller
 
     public function getDiskInfo()
     {
-        $total = 5000; // Total of usable disk space (MB)
+        $total = Cache::remember('disk_size', 60 * 24, function(){
+            return Config::where('key', 'disk_size')->first()->value;
+        });
         $homedir = config('app.home');
         $process = Process::fromShellCommandline("du -sc ".$homedir." | awk 'NR==1 { print $1 }'");
         $process->run();
