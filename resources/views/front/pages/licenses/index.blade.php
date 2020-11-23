@@ -4,9 +4,9 @@
 
 @section('content')
 <section class="services-main-section flex flex-col bg-white bg-center bg-cover" id="top">
-    <div class="container mx-auto h-full">
-        <div class="flex flex-col w-1/2 h-full justify-end pb-10">
-            <h1 class="text-7xl font-bold leading-loose">Licenses</h1>
+    <div class="container px-8 mx-auto h-full">
+        <div class="flex flex-col w-full md:w-1/2 h-full justify-end pb-10">
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-loose">Licenses</h1>
         </div>
     </div>
 </section>
