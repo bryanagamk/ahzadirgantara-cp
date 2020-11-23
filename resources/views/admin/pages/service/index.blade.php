@@ -23,8 +23,9 @@
                                 <thead>
                                     <tr>
                                         <th width="50" class="text-center">#</th>
-                                        <th>Layanan</th>
-                                        <th>Deskripsi</th>
+                                        <th width="100">Layanan</th>
+                                        <th width="150">Deskripsi</th>
+                                        <th width="100">Gambar</th>
                                         <th width="100"><i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">settings</i></th>
                                     </tr>
                                 </thead>
@@ -33,6 +34,7 @@
                                         <td></td>
                                         <td>layanan</td>
                                         <td>deskripsi</td>
+                                        <td></td>
                                         <td></td>
                                     </tr>
                                 </tfoot>
@@ -68,6 +70,10 @@
                         <tr>
                             <th>Deskripsi</th>
                             <td id="v3"></td>
+                        </tr>
+                        <tr>
+                            <th>Gambar</th>
+                            <td id="v4"></td>
                         </tr>
                         <tr>
                             <th>Created At</th>
@@ -125,11 +131,19 @@
                 targets: [2],
                 data: "desc",
                 render: function(data){
-                    return $("<div/>").html(data).text();
+                    // return $("<div/>").html(data).text();
+                    return data.replace(/\n/g,"<br>")
                 }
             },
             {
                 targets: [3],
+                data: "image",
+                render: function(data){
+                    return '<img src="/storage/images/service/'+data+'" style="height: 200px">'
+                }
+            },
+            {
+                targets: [4],
                 class: 'text-center',
                 sortable: false,
                 searchable: false,
@@ -153,6 +167,7 @@
                         $('#v1').html(res.data.guid_service);
                         $('#v2').html(res.data.service);
                         $('#v3').html(res.data.desc);
+                        $('#v4').html('<img src="/storage/images/service/'+res.data.image+'" style="height: 200px">');
                         $('#vcreated').html(res.data.created_at);
                         $('#vupdated').html(res.data.updated_at);
                         $('#viewModal').modal('show');

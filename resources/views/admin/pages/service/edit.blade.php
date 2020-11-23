@@ -29,11 +29,20 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="desc">Deskripsi</label>
-                                    <textarea class="" name="desc" id="desc">{!! old('desc')!=''?old('desc'):$data->desc !!}</textarea>
+                                    <textarea class="form-control" name="desc" id="desc" rows="10" required>{{  old('desc')!=''?old('desc'):$data->desc }}</textarea>
                                     @if( $errors->first('desc') )
                                         <small class="text-red">{{ $errors->first('desc') }}</small>
                                     @else
                                         <small class="text-muted">Masukkan deskripsi layanan</small>
+                                    @endif
+                                </div>
+                                <div class="form-group">
+                                    <label for="image">Gambar</label>
+                                    <input type="file" class="dropify" name="image" id="image" data-height="200" data-max-file-size="2M" data-show-remove="false" data-allowed-file-extensions="png jpg jpeg" data-default-file="/storage/images/service/{{ $data->image }}">
+                                    @if( $errors->first('image') )
+                                        <small class="text-red">{{ $errors->first('image') }}</small>
+                                    @else
+                                        <small class="text-muted">Masukkan gambar layanan</small>
                                     @endif
                                 </div>
                             </div>
@@ -49,27 +58,4 @@
             </div>
         </div>
     </div>
-@endsection
-
-@section('css')
-    <link rel="stylesheet" href="{{ backend('vendor/summernote/summernote-lite.min.css') }}">
-@endsection
-
-@section('js')
-    <script src="{{ backend('vendor/summernote/summernote-lite.min.js') }}"></script>
-    <script>
-        $('#desc').summernote({
-            minHeight: 400,
-            toolbar: [
-                ['style', ['style']],
-                ['font', ['bold', 'underline', 'clear']],
-                ['color', ['color']],
-                ['para', ['ul', 'ol', 'paragraph']],
-                ['table', ['table']],
-                ['insert', ['link', 'video']],
-            ],
-            focus: false,
-            dialogsInBody: true,
-        })
-    </script>
 @endsection

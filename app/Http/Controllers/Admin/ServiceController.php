@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Helpers\Reinvent\FileHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
@@ -57,17 +58,38 @@ class ServiceController extends Controller
         $object = $request->only([
             'service',
             'desc',
+            'image'
         ]);
 
         Validator::make($object, [
             'service' => 'required|unique:tbl_service',
             'desc' => 'required',
+            'image' => 'required',
         ])->validate();
+
+        $filename = '';
+        $guid = Str::uuid();
+        if ($request->file('image')) {
+            try {
+                $filename = FileHelper::upload(
+                    $request->file('image'),
+                    'images/service',
+                    $guid,
+                    null,
+                    1080
+                );
+            } catch (\Throwable $th) {
+                return redirect()->back()->withErrors([
+                    'img' => 'Terjadi kesalahan ketika menyimpan data'
+                ])->withInput($request->all());
+            }
+        }
 
         Service::create([
             'guid_service' => Str::uuid(),
             'service' => $request->service,
             'desc' => $request->desc,
+            'image' => $filename
         ]);
 
         return redirect()->route('admin.service.index', ['input_status' => 'success']);
@@ -125,6 +147,22 @@ class ServiceController extends Controller
         ])->validate();
 
         $service = Service::where('guid_service', $id)->first();
+        if ($request->file('image')) {
+            FileHelper::delete('images/service/' . $service->image);
+            try {
+                $service->image = FileHelper::upload(
+                    $request->file('image'),
+                    'images/service',
+                    $service->guid_service,
+                    null,
+                    1080
+                );
+            } catch (\Throwable $th) {
+                return redirect()->back()->withErrors([
+                    'img' => 'Terjadi kesalahan ketika menyimpan data'
+                ])->withInput($request->all());
+            }
+        }
         $service->service = $request->service;
         $service->desc = $request->desc;
         $service->save();
@@ -136,6 +174,7 @@ class ServiceController extends Controller
     {
         if ($request->ajax()) {
             $service = Service::where('guid_service', $request->id)->first();
+            FileHelper::delete('images/service/' . $service->image);
             if ($service->delete()) {
                 $data = [
                     'status' => 200,
