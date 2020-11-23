@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Helpers\Reinvent\Reinvent;
+use App\Helpers\Reinvent\FileHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Team;
 use Illuminate\Http\Request;
@@ -73,7 +73,7 @@ class TeamController extends Controller
         $guid = Str::uuid();
         if ($request->file('photo')) {
             try {
-                $filename = Reinvent::upload(
+                $filename = FileHelper::upload(
                     $request->file('photo'),
                     'images/team',
                     $guid,
@@ -154,9 +154,9 @@ class TeamController extends Controller
 
         $team = Team::where('guid_team', $id)->first();
         if ($request->file('photo')) {
-            Reinvent::delete('images/team/'.$team->photo);
+            FileHelper::delete('images/team/'.$team->photo);
             try {
-                $team->photo = Reinvent::upload(
+                $team->photo = FileHelper::upload(
                     $request->file('photo'),
                     'images/team',
                     $team->guid_team,
@@ -182,7 +182,7 @@ class TeamController extends Controller
     {
         if ($request->ajax()) {
             $model = Team::where('guid_team', $request->id)->first();
-            Reinvent::delete('images/team/'.$model->photo);
+            FileHelper::delete('images/team/'.$model->photo);
             if ($model->delete()) {
                 $data = [
                     'status' => 200,

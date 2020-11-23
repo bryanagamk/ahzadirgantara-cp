@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Helpers\Reinvent\Reinvent;
+use App\Helpers\Reinvent\FileHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Portfolio;
 use Illuminate\Http\Request;
@@ -72,14 +72,14 @@ class PortfolioController extends Controller
         $guid = Str::uuid();
         if ($request->file('thumbnail')) {
             try {
-                $filename = Reinvent::upload(
+                $filename = FileHelper::upload(
                     $request->file('thumbnail'),
                     'images/portfolio',
                     $guid,
                     1080,
                     null
                 );
-                $thumbnail = Reinvent::upload(
+                $thumbnail = FileHelper::upload(
                     $request->file('thumbnail'),
                     'images/portfolio',
                     $guid.'-thumb',
@@ -165,17 +165,17 @@ class PortfolioController extends Controller
 
         $portfolio = Portfolio::where('guid_portfolio', $id)->first();
         if ($request->file('thumbnail')) {
-            Reinvent::delete('images/portfolio/'.$portfolio->thumbnail);
-            Reinvent::delete('images/portfolio/'.$portfolio->image);
+            FileHelper::delete('images/portfolio/'.$portfolio->thumbnail);
+            FileHelper::delete('images/portfolio/'.$portfolio->image);
             try {
-                $portfolio->thumbnail = Reinvent::upload(
+                $portfolio->thumbnail = FileHelper::upload(
                     $request->file('thumbnail'),
                     'images/portfolio',
                     $portfolio->guid_portfolio.'-thumb',
                     256,
                     null
                 );
-                $portfolio->image = Reinvent::upload(
+                $portfolio->image = FileHelper::upload(
                     $request->file('thumbnail'),
                     'images/portfolio',
                     $portfolio->guid_portfolio,
@@ -205,8 +205,8 @@ class PortfolioController extends Controller
     {
         if ($request->ajax()) {
             $model = Portfolio::where('guid_portfolio', $request->id)->first();
-            Reinvent::delete('images/portfolio/'.$model->thumbnail);
-            Reinvent::delete('images/portfolio/'.$model->image);
+            FileHelper::delete('images/portfolio/'.$model->thumbnail);
+            FileHelper::delete('images/portfolio/'.$model->image);
             if ($model->delete()) {
                 $data = [
                     'status' => 200,
