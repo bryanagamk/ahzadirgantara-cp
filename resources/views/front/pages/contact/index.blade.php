@@ -97,6 +97,25 @@
 @section('js')
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB2tIPFaRVvWncS_W7jNkNQ1Mvgvk4sPs0&callback=initMap&libraries=&v=weekly" defer></script>
     <script>
+        function scrollToTop(){
+            skrolto('.about-main-section')
+        }
+
+        function doSomething(scroll_pos) {
+            if (scroll_pos>500){
+                document.querySelector('.btn-totop').style.transform = 'translateY(0px)'
+            } else {
+                document.querySelector('.btn-totop').style.transform = 'translateY(80px)'
+            }
+            if (scroll_pos>50){
+                document.querySelector('nav').classList.add("bg-white")
+                document.querySelector('nav').classList.add("shadow-lg")
+            } else {
+                document.querySelector('nav').classList.remove("bg-white")
+                document.querySelector('nav').classList.remove("shadow-lg")
+            }
+        }
+
         function initMap() {
             // The location of Ahza Dirgantara
             const ahza = { lat: -7.386977197543988, lng: 112.73869357847123 };

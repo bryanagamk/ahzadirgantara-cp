@@ -28,3 +28,26 @@
     </div>
 </section>
 @endsection
+
+@section('js')
+    <script>
+        function scrollToTop(){
+            skrolto('.services-main-section')
+        }
+
+        function doSomething(scroll_pos) {
+            if (scroll_pos>500){
+                document.querySelector('.btn-totop').style.transform = 'translateY(0px)'
+            } else {
+                document.querySelector('.btn-totop').style.transform = 'translateY(80px)'
+            }
+            if (scroll_pos>50){
+                document.querySelector('nav').classList.add("bg-white")
+                document.querySelector('nav').classList.add("shadow-lg")
+            } else {
+                document.querySelector('nav').classList.remove("bg-white")
+                document.querySelector('nav').classList.remove("shadow-lg")
+            }
+        }
+    </script>
+@endsection

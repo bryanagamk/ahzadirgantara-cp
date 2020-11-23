@@ -7,3 +7,5 @@
 @tailwind utilities;
 
 @import url("../../node_modules/@splidejs/splide/dist/css/splide.min.css");
+
+@import url("../../node_modules/animate.css/animate.min.css");

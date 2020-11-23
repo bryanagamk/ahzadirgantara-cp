@@ -22,7 +22,7 @@
         <div class="grid grid-cols-3 px-40 pb-20">
             @foreach ($customers as $item)
                 <div class="text-center block relative item-service overflow-hidden">
-                    <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 w-full h-64 object-cover mx-auto">
+                    <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 w-full h-64 object-contain mx-auto">
                     <div class="absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full px-3 bg-secondary-1 bg-opacity-80 transsition duration-300 detail-service">
                         <h1 class="text-xl font-semibold tracking-wide">{{ $item->name }}</h1>
                     </div>
@@ -31,4 +31,27 @@
         </div>
     </div>
 </section>
+@endsection
+
+@section('js')
+    <script>
+        function scrollToTop(){
+            skrolto('.services-main-section')
+        }
+
+        function doSomething(scroll_pos) {
+            if (scroll_pos>500){
+                document.querySelector('.btn-totop').style.transform = 'translateY(0px)'
+            } else {
+                document.querySelector('.btn-totop').style.transform = 'translateY(80px)'
+            }
+            if (scroll_pos>50){
+                document.querySelector('nav').classList.add("bg-white")
+                document.querySelector('nav').classList.add("shadow-lg")
+            } else {
+                document.querySelector('nav').classList.remove("bg-white")
+                document.querySelector('nav').classList.remove("shadow-lg")
+            }
+        }
+    </script>
 @endsection

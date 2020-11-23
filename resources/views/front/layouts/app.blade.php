@@ -58,6 +58,8 @@
         gtag('config', 'UA-179026075-1');
     </script> --}}
 
+    @include('front.layouts.scripts')
+
     <!-- Inject JS -->
     @yield('js')
 </body>

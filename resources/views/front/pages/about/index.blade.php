@@ -27,7 +27,7 @@
         </div>
     </div>
 </section>
-<section class="about-vms">
+<section class="about-vms" id="vission-and-mission">
     <div class="container mx-auto py-10">
         <div class="grid grid-cols-2">
             <div class="h-160">
@@ -54,7 +54,7 @@
         </div>
     </div>
 </section>
-<section class="about-vms">
+<section class="about-vms" id="objective">
     <div class="container mx-auto py-10">
         <div class="grid grid-cols-2">
             <div class="flex flex-col justify-center pr-20">
@@ -75,7 +75,7 @@
         </div>
     </div>
 </section>
-<section class="about-vms">
+<section class="about-vms" id="values">
     <div class="container mx-auto py-10">
         <div class="grid grid-cols-2">
             <div class="h-160">
@@ -123,4 +123,27 @@
             list-style-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='-1 -1 2 2'><circle r='1' /></svg>");
         }
     </style>
+@endsection
+
+@section('js')
+    <script>
+        function scrollToTop(){
+            skrolto('.about-main-section')
+        }
+
+        function doSomething(scroll_pos) {
+            if (scroll_pos>500){
+                document.querySelector('.btn-totop').style.transform = 'translateY(0px)'
+            } else {
+                document.querySelector('.btn-totop').style.transform = 'translateY(80px)'
+            }
+            if (scroll_pos>50){
+                document.querySelector('nav').classList.add("bg-white")
+                document.querySelector('nav').classList.add("shadow-lg")
+            } else {
+                document.querySelector('nav').classList.remove("bg-white")
+                document.querySelector('nav').classList.remove("shadow-lg")
+            }
+        }
+    </script>
 @endsection

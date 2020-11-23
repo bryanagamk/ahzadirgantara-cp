@@ -10,14 +10,14 @@
         </div>
     </div>
 </section>
-<section class="services-subtitle">
+<section class="services-subtitle" id="tools">
     <div class="container mx-auto">
         <p class="px-24 py-16 text-center font-bold text-2xl">
             Tools
         </p>
     </div>
 </section>
-<section class="services-service">
+<section class="services-service" id="office-and-workshop">
     <div class="container mx-auto">
         <div class="grid grid-cols-3 px-40 pb-20">
             @foreach ($tools as $item)
@@ -55,4 +55,27 @@
         </div>
     </div>
 </section>
+@endsection
+
+@section('js')
+    <script>
+        function scrollToTop(){
+            skrolto('.services-main-section')
+        }
+
+        function doSomething(scroll_pos) {
+            if (scroll_pos>500){
+                document.querySelector('.btn-totop').style.transform = 'translateY(0px)'
+            } else {
+                document.querySelector('.btn-totop').style.transform = 'translateY(80px)'
+            }
+            if (scroll_pos>50){
+                document.querySelector('nav').classList.add("bg-white")
+                document.querySelector('nav').classList.add("shadow-lg")
+            } else {
+                document.querySelector('nav').classList.remove("bg-white")
+                document.querySelector('nav').classList.remove("shadow-lg")
+            }
+        }
+    </script>
 @endsection

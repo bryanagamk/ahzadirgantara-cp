@@ -1,9 +1,27 @@
+// ANIMATE.CSS
+:root {
+  --animate-duration: 800ms;
+  --animate-delay: 0.9s;
+}
+
 nav {
   z-index: 999999999999999999;
+
+  .nav-dropdown-child {
+    margin-top: -5px;
+  }
+
+  .nav-dropdown:hover .nav-dropdown-child {
+    visibility: visible;
+  }
 }
 
 section.main-section {
   height: 840px;
+  .animate__animated.animate__bounceInLeft {
+    --animate-duration: 1500ms;
+    --animate-delay: 0.9s;
+  }
 }
 
 section.service-section{
