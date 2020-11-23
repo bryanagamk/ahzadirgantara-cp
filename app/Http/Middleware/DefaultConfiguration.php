@@ -10,11 +10,11 @@ class DefaultConfiguration
 {
     public function handle($request, Closure $next)
     {
-        // Meta Descriptions
-        // Cache::rememberForever('meta.descriptions', function () {
-        //     $config = Config::where('key', 'meta.descriptions')->first();
-        //     return $config ? $config->value : '';
-        // });
+        // App Name
+        Cache::rememberForever('app.name', function () {
+            $config = Config::where('key', 'app.name')->first();
+            return $config ? $config->value : '';
+        });
 
         return $next($request);
     }

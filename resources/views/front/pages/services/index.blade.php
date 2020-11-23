@@ -1,0 +1,42 @@
+@extends('front.layouts.app')
+
+@section('title', $title)
+
+@section('content')
+<section class="services-main-section flex flex-col bg-white bg-center bg-cover" id="top">
+    <div class="container mx-auto h-full">
+        <div class="flex flex-col w-1/2 h-full justify-end pb-10">
+            <h1 class="text-7xl font-bold leading-loose ">Services</h1>
+        </div>
+    </div>
+</section>
+<section class="services-subtitle">
+    <div class="container mx-auto">
+        <p class="px-24 py-20 text-center">
+            Although our headquarters located in Sidoarjo, our technicians will travel all over Indonesia, there is also the possibility of our technicians are traveling out of the country if there is a demand for inspection, service and maintanance. As for specialist technicians include
+        </p>
+    </div>
+</section>
+<section class="services-service">
+    <div class="container mx-auto">
+        @foreach ($service as $item)
+            <div class="service-item p-20">
+                <div class="grid grid-cols-2">
+                    <div class="p-5">
+                        <img src="/storage/images/service/{{ $item->image }}" alt="{{ $item->service }}">
+                    </div>
+                    <div class="p-5 flex flex-col justify-center">
+                        <div class="relative mb-6">
+                            <div class="absolute border-primary border-b-2 w-16 h-5"></div>
+                            <h1 class="font-bold text-2-3xl pl-16 ml-4">{{ $item->service }}</h1>
+                        </div>
+                        <p class="leading-loose text-lg">
+                            {!! nl2br($item->desc) !!}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+</section>
+@endsection

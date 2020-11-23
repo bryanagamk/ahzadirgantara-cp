@@ -1,0 +1,34 @@
+@extends('front.layouts.app')
+
+@section('title', $title)
+
+@section('content')
+<section class="services-main-section flex flex-col bg-white bg-center bg-cover" id="top">
+    <div class="container mx-auto h-full">
+        <div class="flex flex-col w-1/2 h-full justify-end pb-10">
+            <h1 class="text-7xl font-bold leading-loose">Customers</h1>
+        </div>
+    </div>
+</section>
+<section class="services-subtitle">
+    <div class="container mx-auto">
+        <p class="px-24 py-20 text-center font-bold text-2xl">
+            Our Customer
+        </p>
+    </div>
+</section>
+<section class="services-service">
+    <div class="container mx-auto">
+        <div class="grid grid-cols-3 px-40 pb-20">
+            @foreach ($customers as $item)
+                <div class="text-center block relative item-service overflow-hidden">
+                    <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 w-full h-64 object-cover mx-auto">
+                    <div class="absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full px-3 bg-secondary-1 bg-opacity-80 transsition duration-300 detail-service">
+                        <h1 class="text-xl font-semibold tracking-wide">{{ $item->name }}</h1>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endsection

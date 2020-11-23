@@ -13,5 +13,6 @@ class Service extends Model
         'guid_service',
         'service',
         'desc',
+        'image'
     ];
 }
