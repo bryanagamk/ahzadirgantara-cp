@@ -11,13 +11,13 @@ section.about-section .about-background {
 }
 
 section.services-main-section {
-  background-image: url(../images/bg/bg_home.jpg);
+  background-image: url(../images/bg/bg_header.jpg);
 }
 
 section.about-main-section {
-  background-image: url(../images/bg/bg_home.jpg);
+  background-image: url(../images/bg/bg_header.jpg);
 }
 
 section.contact-main-section {
-  background-image: url(../images/bg/bg_home.jpg);
+  background-image: url(../images/bg/bg_header.jpg);
 }
