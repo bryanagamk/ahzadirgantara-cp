@@ -12,7 +12,7 @@
 </section>
 <section class="services-subtitle">
     <div class="container mx-auto">
-        <p class="px-24 py-20 text-center">
+        <p class="px-10 lg:px-24 py-20 text-center">
             Although our headquarters located in Sidoarjo, our technicians will travel all over Indonesia, there is also the possibility of our technicians are traveling out of the country if there is a demand for inspection, service and maintanance. As for specialist technicians include
         </p>
     </div>
@@ -20,15 +20,15 @@
 <section class="services-service">
     <div class="container mx-auto">
         @foreach ($service as $item)
-            <div class="service-item p-20">
-                <div class="grid grid-cols-2">
-                    <div class="p-5">
+            <div class="service-item p-10 md:p-16 lg:p-20">
+                <div class="flex flex-col lg:flex-row">
+                    <div class="w-full lg:w-6/12 p-5">
                         <img src="/storage/images/service/{{ $item->image }}" alt="{{ $item->service }}">
                     </div>
-                    <div class="p-5 flex flex-col justify-center">
+                    <div class="w-full lg:w-6/12 p-5 flex flex-col justify-center">
                         <div class="relative mb-6">
                             <div class="absolute border-primary border-b-2 w-16 h-5"></div>
-                            <h1 class="font-bold text-2-3xl pl-16 ml-4">{{ $item->service }}</h1>
+                            <h1 class="font-bold text-2xl md:text-2-3xl pl-16 ml-4">{{ $item->service }}</h1>
                         </div>
                         <p class="leading-loose text-lg">
                             {!! nl2br($item->desc) !!}
