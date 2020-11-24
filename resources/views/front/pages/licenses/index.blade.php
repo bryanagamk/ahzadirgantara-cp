@@ -12,7 +12,7 @@
 </section>
 <section class="services-subtitle">
     <div class="container mx-auto">
-        <p class="px-24 py-16 text-center font-bold text-2xl">
+        <p class="px-10 md:px-24 py-16 text-center font-bold text-2xl">
             Registration & Licenses
         </p>
     </div>
@@ -20,7 +20,7 @@
 <section class="services-service">
     <div class="container mx-auto">
         @foreach ($licenses as $item)
-            <div class="px-40 pb-20">
+            <div class="px-5 md:px-10 xl:px-40 pb-20">
                 <h1 class="font-bold text-2xl text-center py-5">{{ $item->name }}</h1>
                 <div class="w-full" style="max-height: 1000px; overflow-y: auto">
                     @foreach ($item->detail as $detail)
