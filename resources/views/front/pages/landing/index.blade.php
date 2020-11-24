@@ -65,7 +65,7 @@
         <div class="grid grid-cols-8">
             @foreach ($customer as $item)
                 <div class="h-40 p-1 item-customer overflow-hidden">
-                    <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 h-full w-full object-contain">
+                    <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 h-full w-full object-cover">
                 </div>
             @endforeach
         </div>
