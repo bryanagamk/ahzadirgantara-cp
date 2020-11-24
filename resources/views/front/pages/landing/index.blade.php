@@ -21,19 +21,19 @@
 <section class="flex flex-col text-center service-section">
     <div class="container mx-auto py-20">
         <h1 class="text-3xl font-bold mb-4">Our Service</h1>
-        <p class="mb-16">
+        <p class="px-8 mb-16">
             Although our headquarters located in Sidoarjo, our technicians will travel all over Indonesia, there is also the possibility of our technicians are traveling out of the country if there is a demand for inspection, service and maintanance. As for specialist technicians include
         </p>
-        <div id="splide-service" class="splide container relative">
+        <div id="splide-service" class="splide container relative px-8 lg:px-0">
             <div class="splide__track">
                 <ul class="splide__list">
                     @foreach ($service as $item)
                         <li class="splide__slide">
                             <a href="javascript:void(0)" onclick="showModal('{{ $item->guid_service }}')">
                                 <div class="text-center block relative item-portfolio overflow-hidden">
-                                    <img data-splide-lazy="/storage/images/service/{{ $item->image }}" alt="{{ $item->service }}" class="duration-300 w-full h-140 object-cover mx-auto">
+                                    <img data-splide-lazy="/storage/images/service/{{ $item->image }}" alt="{{ $item->service }}" class="duration-300 w-full h-100 xl:h-140 object-cover mx-auto">
                                     <div class="absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full px-3 transsition duration-300">
-                                        <h1 class="text-xl text-white tracking-wide font-semibold">{{ $item->service }}</h1>
+                                        <h1 class="text-lg lg:text-xl text-white tracking-wide font-semibold">{{ $item->service }}</h1>
                                     </div>
                                 </div>
                             </a>
@@ -49,11 +49,11 @@
     <p class="mb-5 font-light">
         We are a sustainable solution for all engineering services covering the entire range of maintenance activities.
     </p>
-    <div class="grid grid-cols-3 gap-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 xl:gap-10">
         @foreach ($why as $item)
-            <div class="p-10">
-                <img src="/storage/images/why/{{ $item->icon }}" alt="{{ $item->why }}" class="w-32 h-32 mx-auto mb-6 why-images animate__animated">
-                <h2 class="font-bold text-xl mb-4">{{ $item->why }}</h2>
+            <div class="p-5 xl:p-10">
+                <img src="/storage/images/why/{{ $item->icon }}" alt="{{ $item->why }}" class="h-20 lg:w-32 h-20 lg:h-32 mx-auto mb-6 why-images animate__animated">
+                <h2 class="font-bold text-lg lg:text-xl mb-4">{{ $item->why }}</h2>
                 <p class="text-light">{{ $item->desc }}</p>
             </div>
         @endforeach
@@ -62,7 +62,7 @@
 <section class="py-16 customer-section">
     <div class="container mx-auto text-center">
         <h1 class="text-3xl font-bold mb-10">Customers</h1>
-        <div class="grid grid-cols-8">
+        <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
             @foreach ($customer as $item)
                 <div class="h-40 p-1 item-customer overflow-hidden">
                     <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 h-full w-full object-cover">
