@@ -12,7 +12,7 @@
 </section>
 <section class="about-about">
     <div class="container mx-auto py-16">
-        <div class="bg-secondary-1 px-40 py-16 text-center">
+        <div class="bg-secondary-1 px-10 md:px-16 lg:px-20 xl:px-40 py-16 text-center">
             <h1 class="text-2-3xl font-bold mb-10">Ahza Dirgantara</h1>
             <p class="text-justify text-center leading-extra-relaxed" style="text-align-last: center">PT Ahza Dirgantara (AD) was established in Surabaya based on Deed Donna Cyntia Dewi, S.H., M.Kn, No.02 26 juni 2013. The Company commenced commercial operations in Juli 2013. Because it is a new company, PT Ahza Dirgantara is growing aggressively with continue to make important break throughs that deliver company as a key player who is taken into account competitors in the business Maintenance and Supporting Services Provider. Now, through one (1) head office is located in Sidoarjo PT Ahza Dirgantara ready Maintenance Services and Supporting serve thoroughly Provider (one stop services) and satisfactory, including the best services that alert to establish of company operation, PT Ahza Dirgantara has been proceed goverment legal aspect</p>
             <ul class="my-8 about-list">
@@ -29,11 +29,11 @@
 </section>
 <section class="about-vms" id="vission-and-mission">
     <div class="container mx-auto py-10">
-        <div class="grid grid-cols-2">
-            <div class="h-160">
+        <div class="flex flex-col lg:flex-row">
+            <div class="w-full lg:w-6/12 h-80 lg:h-160">
                 <img src="{{ frontend('images/about/1.jpg') }}" alt="Vission & Mission" class="h-full w-full object-cover">
             </div>
-            <div class="flex flex-col justify-center pl-20">
+            <div class="w-full lg:w-6/12 flex flex-col justify-center p-10 lg:pt-0 md:pl-20">
                 <div class="relative">
                     <div class="absolute border-primary border-b-2 w-16 h-5"></div>
                     <h1 class="font-bold text-2-3xl pl-16 ml-4">Vission & Mission</h1>
@@ -56,8 +56,11 @@
 </section>
 <section class="about-vms" id="objective">
     <div class="container mx-auto py-10">
-        <div class="grid grid-cols-2">
-            <div class="flex flex-col justify-center pr-20">
+        <div class="flex flex-col lg:flex-row">
+            <div class="block lg:hidden w-full lg:w-6/12 h-80 lg:h-160">
+                <img src="{{ frontend('images/about/2.jpg') }}" alt="Vission & Mission" class="h-full w-full object-cover">
+            </div>
+            <div class="w-full lg:w-6/12 flex flex-col justify-center p-10 lg:pt-0 md:pl-20">
                 <div class="relative">
                     <div class="absolute border-primary border-b-2 w-16 h-5"></div>
                     <h1 class="font-bold text-2-3xl pl-16 ml-4">Objective</h1>
@@ -69,7 +72,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="h-160">
+            <div class="hidden lg:block w-full lg:w-6/12 h-160">
                 <img src="{{ frontend('images/about/2.jpg') }}" alt="Vission & Mission" class="h-full w-full object-cover">
             </div>
         </div>
@@ -77,11 +80,11 @@
 </section>
 <section class="about-vms" id="values">
     <div class="container mx-auto py-10">
-        <div class="grid grid-cols-2">
-            <div class="h-160">
+        <div class="flex flex-col lg:flex-row">
+            <div class="w-full lg:w-6/12 h-80 lg:h-160">
                 <img src="{{ frontend('images/about/3.jpg') }}" alt="Vission & Mission" class="h-full w-full object-cover">
             </div>
-            <div class="flex flex-col justify-center pl-20">
+            <div class="w-full lg:w-6/12 flex flex-col justify-center p-10 lg:pt-0 md:pl-20">
                 <div class="relative">
                     <div class="absolute border-primary border-b-2 w-16 h-5"></div>
                     <h1 class="font-bold text-2-3xl pl-16 ml-4">Values</h1>
@@ -103,7 +106,7 @@
 <section class="about-vms">
     <div class="container mx-auto py-10 text-center">
         <h1 class="text-2-3xl font-bold mb-5">Structure Organization</h1>
-        <div class="h-160 mb-10">
+        <div class="h-40 sm:h-80 md:h-100 lg:h-160 mb-10">
             <img src="{{ frontend('images/about/structure-1.jpg') }}" alt="Structure Organization" class="h-full w-full object-cover">
         </div>
         <div class="mb-10">

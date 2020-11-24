@@ -6,7 +6,7 @@
 <!-- Main Content -->
 <section class="main-section flex flex-col bg-white bg-center overflow-hidden bg-cover" id="top">
     <div class="container px-8 mx-auto h-full">
-        <div class="flex flex-col w-full md:w-1/2 h-full justify-center">
+        <div class="flex flex-col w-full lg:w-2/3 h-full justify-center">
             <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8 animate__animated animate__bounceInLeft">More than just maintenance</h1>
             <p class="text-md md:text-lg lg:text-xl font-medium animate__animated animate__bounceInUp">
                 <span class="mr-3">Propeller</span>
