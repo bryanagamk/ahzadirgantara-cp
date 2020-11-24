@@ -12,17 +12,17 @@
 </section>
 <section class="services-subtitle" id="tools">
     <div class="container mx-auto">
-        <p class="px-24 py-16 text-center font-bold text-2xl">
+        <p class="px-10 md:px-24 py-16 text-center font-bold text-2xl">
             Tools
         </p>
     </div>
 </section>
 <section class="services-service" id="office-and-workshop">
     <div class="container mx-auto">
-        <div class="grid grid-cols-3 px-40 pb-20">
+        <div class="grid grid-cols-2 md:grid-cols-3 px-10 lg:px-20 xl:px-40 pb-20">
             @foreach ($tools as $item)
                 <div class="text-center block relative item-service overflow-hidden">
-                    <img src="/storage/images/tools/{{ $item->image }}" alt="{{ $item->name }}" class="duration-300 w-full h-64 object-cover mx-auto">
+                    <img src="/storage/images/tools/{{ $item->image }}" alt="{{ $item->name }}" class="duration-300 w-full h-48 md:h-56 lg:h-64 object-cover mx-auto">
                     <div class="absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full px-3 bg-secondary-1 bg-opacity-80 transsition duration-300 detail-service">
                         <h1 class="text-xl font-semibold tracking-wide">{{ $item->name }}</h1>
                     </div>
@@ -43,10 +43,10 @@
 </section>
 <section class="services-service">
     <div class="container mx-auto">
-        <div class="grid grid-cols-3 px-40 pb-20">
+        <div class="grid grid-cols-2 md:grid-cols-3 px-10 lg:px-20 xl:px-40 pb-20">
             @foreach ($facilities as $item)
                 <div class="text-center block relative item-service overflow-hidden">
-                    <img src="/storage/images/facility/{{ $item->image }}" alt="{{ $item->name }}" class="duration-300 w-full h-64 object-cover mx-auto">
+                    <img src="/storage/images/facility/{{ $item->image }}" alt="{{ $item->name }}" class="duration-300 w-full h-48 md:h-56 lg:h-64 object-cover mx-auto">
                     <div class="absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full px-3 bg-secondary-1 bg-opacity-80 transsition duration-300 detail-service">
                         <h1 class="text-xl font-semibold tracking-wide">{{ $item->name }}</h1>
                     </div>
