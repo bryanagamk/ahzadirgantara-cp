@@ -12,14 +12,14 @@
 </section>
 <section class="services-subtitle">
     <div class="container mx-auto">
-        <p class="px-24 py-20 text-center font-bold text-2xl">
+        <p class="px-10 lg:px-24 py-20 text-center font-bold text-2xl">
             Our Customer
         </p>
     </div>
 </section>
 <section class="services-service">
     <div class="container mx-auto">
-        <div class="grid grid-cols-3 px-40 pb-20">
+        <div class="grid grid-cols-2 md:grid-cols-3 px-20 xl:px-40 pb-20">
             @foreach ($customers as $item)
                 <div class="text-center block relative item-service overflow-hidden">
                     <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 w-full h-64 object-cover mx-auto">
