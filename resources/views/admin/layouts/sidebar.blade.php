@@ -97,7 +97,7 @@
                 </li>
             </ul>
 
-            <div class="sidebar-heading sidebar-m-t" id="sidebar-license">Licese</div>
+            <div class="sidebar-heading sidebar-m-t" id="sidebar-license">License</div>
             <ul class="sidebar-menu">
                 <li class="sidebar-menu-item {{ $idh=='data-persetujuan'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.approval.index') }}">
