@@ -15,8 +15,8 @@
         <div class="text-center">
             <h1 class="text-2-3xl font-bold mb-16">Contact</h1>
         </div>
-        <div class="px-12 flex">
-            <div class="w-7/12 px-10">
+        <div class="px-5 lg:px-12 flex flex-col lg:flex-row">
+            <div class="w-full lg:w-7/12 px-5 lg:px-10">
                 <form class="mb-10" method="POST" action="{{ url()->current() }}">
                     @csrf
                     <div class="mb-4 flex">
@@ -39,12 +39,12 @@
                     </div>
                     <div class="mb-4 flex">
                         <div class="w-full text-right px-2">
-                            <button type="submit" class="appearance-none border w-64 py-5 px-4">CONTACT US <span class="fa fa-long-arrow-right ml-3"></span></button>
+                            <button type="submit" class="appearance-none border w-full lg:w-64 py-5 px-4">CONTACT US <span class="fa fa-long-arrow-right ml-3"></span></button>
                         </div>
                     </div>
                 </form>
             </div>
-            <div class="w-5/12 px-10">
+            <div class="w-full lg:w-5/12 px-5 lg:px-10">
                 <div class="mb-20">
                     <div class="relative">
                         <div class="absolute border-primary border-b-2 w-16 h-5"></div>
