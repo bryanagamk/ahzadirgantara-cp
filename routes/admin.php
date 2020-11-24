@@ -352,6 +352,22 @@ Route::group(['middleware' => ['auth:admin']], function()
             'uses' => 'ApprovalController@show',
             'as' => 'admin.approval.view'
         ]);
+        Route::get('/image/{id}', [
+            'uses' => 'ApprovalController@image',
+            'as' => 'admin.approval.image'
+        ]);
+        Route::post('/image/{id}', [
+            'uses' => 'ApprovalController@imagePost',
+            'as' => 'admin.approval.image.post'
+        ]);
+        Route::post('/image/{id}/update/{detail}', [
+            'uses' => 'ApprovalController@imageUpdate',
+            'as' => 'admin.approval.image.update'
+        ]);
+        Route::post('/image/{id}/delete/{detail}', [
+            'uses' => 'ApprovalController@imageDelete',
+            'as' => 'admin.approval.image.delete'
+        ]);
     });
 
     Route::group(['prefix' => 'tentang-kami', 'namespace' => 'About'], function ()

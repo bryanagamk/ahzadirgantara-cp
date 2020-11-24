@@ -30,17 +30,6 @@
                                             @endif
                                         </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group">
-                                            <label for="file">File</label>
-                                            <input type="file" class="dropify" name="file" id="file" data-height="200" data-max-file-size="10M" data-show-remove="false" data-allowed-file-extensions="pdf PDF" data-default-file="/storage/files/approval/{{ $data->file }}">
-                                            @if( $errors->first('file') )
-                                                <small class="text-red">{{ $errors->first('file') }}</small>
-                                            @else
-                                                <small class="text-muted">Masukkan file persetujuan (PDF)</small>
-                                            @endif
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                             <div class="card-footer">

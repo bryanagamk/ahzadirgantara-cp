@@ -12,7 +12,7 @@ class LicensesController extends Controller
 
     public function index()
     {
-        $licenses = Approval::get();
+        $licenses = Approval::with('detail')->get();
 
         $data = [
             'idh' => $this->idh,

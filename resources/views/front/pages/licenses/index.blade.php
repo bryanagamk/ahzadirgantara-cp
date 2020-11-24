@@ -22,7 +22,11 @@
         @foreach ($licenses as $item)
             <div class="px-40 pb-20">
                 <h1 class="font-bold text-2xl text-center py-5">{{ $item->name }}</h1>
-                <iframe src="/storage/files/approval/{{ $item->file }}" width="100%" height="800"></iframe>
+                <div class="w-full" style="max-height: 1000px; overflow-y: auto">
+                    @foreach ($item->detail as $detail)
+                        <img src="/storage/images/approval/{{ $detail->image }}" alt="{{ $item->name }}" class="w-full object-contain">
+                    @endforeach
+                </div>
             </div>
         @endforeach
     </div>

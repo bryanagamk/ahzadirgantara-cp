@@ -24,7 +24,7 @@
                                     <tr>
                                         <th width="50" class="text-center">#</th>
                                         <th>Nama</th>
-                                        <th>File</th>
+                                        <th>Gambar</th>
                                         <th width="100"><i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">settings</i></th>
                                     </tr>
                                 </thead>
@@ -32,7 +32,7 @@
                                     <tr>
                                         <td></td>
                                         <td>Nama</td>
-                                        <td>File</td>
+                                        <td></td>
                                         <td></td>
                                     </tr>
                                 </tfoot>
@@ -64,10 +64,6 @@
                         <tr>
                             <th>Nama</th>
                             <td id="v2"></td>
-                        </tr>
-                        <tr>
-                            <th>File</th>
-                            <td id="v3"></td>
                         </tr>
                         <tr>
                             <th>Created At</th>
@@ -123,9 +119,9 @@
             },
             {
                 targets: [2],
-                data: "file",
+                data: "guid_approval",
                 render: function(data){
-                    return data
+                    return '<div class="btn-group btn-group-sm"><a href="{{ url()->current() }}/image/'+data+'" class="btn btn-success">Gambar &nbsp;<i class="fa fa-image"></i></a></div>'
                 }
             },
             {
@@ -152,7 +148,6 @@
                         $('#btnLoading').hide();
                         $('#v1').html(res.data.guid_approval);
                         $('#v2').html(res.data.name);
-                        $('#v3').html('<iframe src="/storage/files/approval/'+res.data.file+'" width="100%" height="400"></iframe>');
                         $('#vcreated').html(res.data.created_at);
                         $('#vupdated').html(res.data.updated_at);
                         $('#viewModal').modal('show');

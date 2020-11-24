@@ -14,4 +14,9 @@ class Approval extends Model
         'name',
         'file',
     ];
+
+    public function detail()
+    {
+        return $this->hasMany('App\Models\DetailApproval', 'id_approval', 'id_approval');
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Helpers\Reinvent\FileHelper;
 use App\Http\Controllers\Controller;
 use App\Models\Approval;
+use App\Models\DetailApproval;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -57,36 +58,15 @@ class ApprovalController extends Controller
     {
         $object = $request->only([
             'name',
-            'file',
         ]);
 
         Validator::make($object, [
             'name' => 'required',
-            'file' => 'required',
         ])->validate();
-
-        // dd($object);
-
-        $filename = '';
-        $guid = Str::uuid();
-        if ($request->file('file')) {
-            try {
-                $filename = FileHelper::rawUpload(
-                    $request->file('file'),
-                    'files/approval',
-                    $guid
-                );
-            } catch (\Throwable $th) {
-                return redirect()->back()->withErrors([
-                    'file' => 'Terjadi kesalahan ketika menyimpan data'
-                ])->withInput($request->all());
-            }
-        }
 
         Approval::create([
             'guid_approval' => Str::uuid(),
             'name' => $request->name,
-            'file' => $filename,
         ]);
 
         return redirect()->route('admin.approval.index', ['input_status' => 'success']);
@@ -135,7 +115,6 @@ class ApprovalController extends Controller
     {
         $object = $request->only([
             'name',
-            'file',
         ]);
 
         Validator::make($object, [
@@ -143,20 +122,6 @@ class ApprovalController extends Controller
         ])->validate();
 
         $model = Approval::where('guid_approval', $id)->first();
-        if ($request->file('file')) {
-            FileHelper::delete('files/approval/' . $model->file);
-            try {
-                $model->file = FileHelper::rawUpload(
-                    $request->file('file'),
-                    'files/approval',
-                    $model->guid_approval
-                );
-            } catch (\Throwable $th) {
-                return redirect()->back()->withErrors([
-                    'file' => 'Terjadi kesalahan ketika menyimpan data'
-                ])->withInput($request->all());
-            }
-        }
         $model->name = $request->name;
         $model->save();
 
@@ -167,7 +132,11 @@ class ApprovalController extends Controller
     {
         if ($request->ajax()) {
             $model = Approval::where('guid_approval', $request->id)->first();
-            FileHelper::delete('files/approval/' . $model->file);
+            $detail = DetailApproval::where('id_approval', $model->id_approval)->get();
+            foreach ($detail as $item) {
+                FileHelper::delete('images/approval/' . $item->image);
+                DetailApproval::where('id_detail_approval', $item->id_detail_approval)->delete();
+            }
             if ($model->delete()) {
                 $data = [
                     'status' => 200,
@@ -187,5 +156,105 @@ class ApprovalController extends Controller
         }
 
         return response($data);
+    }
+
+    public function image($id)
+    {
+        $result = Approval::where('guid_approval', $id)->first();
+        $images = DetailApproval::where('id_approval', $result->id_approval)->orderBy('index', 'asc')->get();
+
+        if ($result) {
+            $data = [
+                'app' => $this->app,
+                'idh' => $this->idh,
+                'title' => $this->title,
+                'subtitle' => $this->subtitle,
+                'state' => 'Ubah Data',
+                'data' => $result,
+                'images' => $images
+            ];
+
+            return view('admin.pages.approval.image', $data);
+        }
+
+        return redirect()->back();
+    }
+
+    public function imagePost(Request $request, $id)
+    {
+        $object = $request->only([
+            'image',
+            'index'
+        ]);
+
+        Validator::make($object, [
+            'image' => 'required',
+            'index' => 'required',
+        ])->validate();
+
+        $approval = Approval::where('guid_approval', $id)->first();
+
+        $filename = '';
+        $guid = Str::uuid();
+        if ($request->file('image')) {
+            try {
+                $filename = FileHelper::rawUpload(
+                    $request->file('image'),
+                    'images/approval',
+                    $guid
+                );
+            } catch (\Throwable $th) {
+                return redirect()->back()->withErrors([
+                    'file' => 'Terjadi kesalahan ketika menyimpan data'
+                ])->withInput($request->all());
+            }
+        }
+
+        DetailApproval::create([
+            'guid_detail_approval' => Str::uuid(),
+            'id_approval' => $approval->id_approval,
+            'index' => $request->index,
+            'image' => $filename,
+        ]);
+
+        return redirect()->route('admin.approval.image', ['id' => $id]);
+    }
+
+    public function imageUpdate(Request $request, $id, $detail)
+    {
+        $object = $request->only([
+            'index',
+        ]);
+
+        Validator::make($object, [
+            'index' => 'required',
+        ])->validate();
+
+        $model = DetailApproval::where('guid_detail_approval', $detail)->first();
+        $model->index = $request->index;
+        $model->save();
+
+        return response()->json([
+            'status' => 200
+        ]);
+    }
+
+    public function imageDelete(Request $request, $id, $detail)
+    {
+        $object = $request->only([
+            'index',
+        ]);
+
+        Validator::make($object, [
+            'index' => 'required',
+        ])->validate();
+
+        $model = DetailApproval::where('guid_detail_approval', $detail)->first();
+        FileHelper::delete('images/approval/' . $model->image);
+        $model->delete();
+
+        return response()->json([
+            'status' => 200
+        ]);
     }
 }
