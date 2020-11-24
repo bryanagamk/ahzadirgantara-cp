@@ -92,7 +92,7 @@
                 <div class="my-4 leading-extra-relaxed">
                     <ul class="text-justify">
                         @foreach ($values as $item)
-                            <li class="pl-3 ml-4">
+                            <li class="">
                                 {{ $item->content }}
                             </li>
                         @endforeach
