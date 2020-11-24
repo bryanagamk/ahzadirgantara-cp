@@ -90,10 +90,9 @@
                     <h1 class="font-bold text-2-3xl pl-16 ml-4">Values</h1>
                 </div>
                 <div class="my-4 leading-extra-relaxed">
-                    <ul class="disc-jumbo text-justify">
+                    <ul class="text-justify">
                         @foreach ($values as $item)
                             <li class="pl-3 ml-4">
-                                {{ $item->name }} <br>
                                 {{ $item->content }}
                             </li>
                         @endforeach
