@@ -6,7 +6,7 @@
     <!-- MK Drawer Layout -->
     <div class="mdk-drawer-layout__content page">
 
-        <x-admin.breadcrumb :title="$title" :subtitle="$subtitle" items="Master Data,{{ $title }},Nilai Perusahaan,{{ $state }}"/>
+        <x-admin.breadcrumb :title="$title" :subtitle="$subtitle" items="Master Data,Tentang,{{ $title }},{{ $state }}"/>
 
         <div class="container-fluid page__container">
             <div class="row">

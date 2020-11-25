@@ -67,8 +67,9 @@
                 </div>
                 <div class="my-4 leading-extra-relaxed">
                     <ul class="disc-jumbo text-justify">
-                        <li class="pl-3 ml-4">We continually acquaint our staff members with knowledge of the legal and regulatory responsibilities they will confront ini a repidly changing aviation industry.</li>
-                        <li class="pl-3 ml-4">We assist the goverment in fulfilling the national aviation industry growth by creating a repair station.</li>
+                        @foreach ($objective as $item)
+                            <li class="pl-3 ml-4">{{ $item->content }}</li>
+                        @endforeach
                     </ul>
                 </div>
             </div>

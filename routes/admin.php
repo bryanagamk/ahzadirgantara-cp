@@ -445,6 +445,41 @@ Route::group(['middleware' => ['auth:admin']], function()
                 'as' => 'admin.about-lining.update'
             ]);
         });
+        Route::group(['prefix' => 'tujuan'], function()
+        {
+            Route::get('/', [
+                'uses' => 'ObjectiveController@index',
+                'as' => 'admin.objective.index'
+            ]);
+            Route::get('/datatable', [
+                'uses' => 'ObjectiveController@get_datatable',
+                'as' => 'admin.objective.dt'
+            ]);
+            Route::get('/add', [
+                'uses' => 'ObjectiveController@create',
+                'as' => 'admin.objective.add'
+            ]);
+            Route::post('/store', [
+                'uses' => 'ObjectiveController@store',
+                'as' => 'admin.objective.store'
+            ]);
+            Route::get('/edit/{id}', [
+                'uses' => 'ObjectiveController@edit',
+                'as' => 'admin.objective.edit'
+            ]);
+            Route::post('/update/{id}', [
+                'uses' => 'ObjectiveController@update',
+                'as' => 'admin.objective.update'
+            ]);
+            Route::post('/delete', [
+                'uses' => 'ObjectiveController@destroy',
+                'as' => 'admin.objective.delete'
+            ]);
+            Route::get('/view/{id}', [
+                'uses' => 'ObjectiveController@show',
+                'as' => 'admin.objective.view'
+            ]);
+        });
         Route::group(['prefix' => 'nilai-perusahaan'], function()
         {
             Route::get('/', [
