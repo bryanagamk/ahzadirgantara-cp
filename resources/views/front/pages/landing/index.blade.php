@@ -29,7 +29,7 @@
                 <ul class="splide__list">
                     @foreach ($service as $item)
                         <li class="splide__slide">
-                            <a href="{{ route('front.services.index') }}#service-{{ Str::slug($item->service) }}" onclick="showModal('{{ $item->guid_service }}')">
+                            <a href="{{ route('front.services.index') }}?section=service-{{ Str::slug($item->service) }}">
                                 <div class="text-center block relative item-portfolio overflow-hidden">
                                     <img data-splide-lazy="/storage/images/service/{{ $item->image }}" alt="{{ $item->service }}" class="duration-300 w-full h-100 xl:h-140 object-cover mx-auto">
                                     <div class="absolute flex flex-col items-center justify-center top-0 left-0 w-full h-full px-3 transsition duration-300">

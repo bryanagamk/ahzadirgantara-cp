@@ -17,7 +17,7 @@
         </p>
     </div>
 </section>
-<section class="services-service" id="office-and-workshop">
+<section class="services-service">
     <div class="container mx-auto">
         <div class="grid grid-cols-2 md:grid-cols-3 px-10 lg:px-20 xl:px-40 pb-20">
             @foreach ($tools as $item)
@@ -34,7 +34,7 @@
         </div>
     </div>
 </section>
-<section class="services-subtitle">
+<section class="services-subtitle" id="office-and-workshop">
     <div class="container mx-auto">
         <p class="px-24 py-16 text-center font-bold text-2xl">
             Office & Workshop
@@ -59,6 +59,8 @@
 
 @section('js')
     <script>
+        let selected = '{{ $selected }}'
+
         function scrollToTop(){
             skrolto('.services-main-section')
         }
@@ -76,6 +78,13 @@
                 document.querySelector('nav').classList.remove("bg-white")
                 document.querySelector('nav').classList.remove("shadow-lg")
             }
+        }
+
+        if (selected != '-'){
+            setTimeout(() => {
+                let node = document.querySelector('#'+selected)
+                skrol(node.offsetTop - 160)
+            }, 500);
         }
     </script>
 @endsection

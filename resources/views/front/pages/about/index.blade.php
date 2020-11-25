@@ -130,6 +130,8 @@
 
 @section('js')
     <script>
+        let selected = '{{ $selected }}'
+
         function scrollToTop(){
             skrolto('.about-main-section')
         }
@@ -147,6 +149,13 @@
                 document.querySelector('nav').classList.remove("bg-white")
                 document.querySelector('nav').classList.remove("shadow-lg")
             }
+        }
+
+        if (selected != '-'){
+            setTimeout(() => {
+                let node = document.querySelector('#'+selected)
+                skrol(node.offsetTop - 160)
+            }, 500);
         }
     </script>
 @endsection

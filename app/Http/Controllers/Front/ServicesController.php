@@ -15,10 +15,13 @@ class ServicesController extends Controller
     {
         $service = Service::get();
 
+        $selected = $request->get('section') ? $request->get('section') : '-';
+
         $data = [
             'idh' => $this->idh,
             'title' => $this->title,
-            'service' => $service
+            'service' => $service,
+            'selected' => $selected,
         ];
 
         return view('front.pages.services.index', $data);
