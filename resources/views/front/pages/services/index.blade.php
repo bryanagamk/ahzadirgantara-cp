@@ -20,7 +20,7 @@
 <section class="services-service">
     <div class="container mx-auto">
         @foreach ($service as $item)
-            <div class="service-item p-10 md:p-16 lg:p-20">
+            <div class="service-item p-10 md:p-16 lg:p-20" id="service-{{ Str::slug($item->service) }}">
                 <div class="flex flex-col lg:flex-row">
                     <div class="w-full lg:w-6/12 p-5">
                         <img src="/storage/images/service/{{ $item->image }}" alt="{{ $item->service }}">
