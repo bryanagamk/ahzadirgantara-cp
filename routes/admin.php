@@ -426,25 +426,6 @@ Route::group(['middleware' => ['auth:admin']], function()
                 'as' => 'admin.about-vms.view'
             ]);
         });
-        Route::group(['prefix' => 'lapisan-bisnis'], function()
-        {
-            Route::get('/', [
-                'uses' => 'LiningBusinessController@index',
-                'as' => 'admin.about-lining.index'
-            ]);
-            Route::get('/datatable', [
-                'uses' => 'LiningBusinessController@get_datatable',
-                'as' => 'admin.about-lining.dt'
-            ]);
-            Route::get('/edit/{id}', [
-                'uses' => 'LiningBusinessController@edit',
-                'as' => 'admin.about-lining.edit'
-            ]);
-            Route::post('/update/{id}', [
-                'uses' => 'LiningBusinessController@update',
-                'as' => 'admin.about-lining.update'
-            ]);
-        });
         Route::group(['prefix' => 'tujuan'], function()
         {
             Route::get('/', [

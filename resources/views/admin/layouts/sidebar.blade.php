@@ -83,12 +83,6 @@
                         <span class="sidebar-menu-text">Visi & Misi</span>
                     </a>
                 </li>
-                <li class="sidebar-menu-item {{ $idh=='tentang-kami/lapisan-bisnis'?'active open':'' }}">
-                    <a class="sidebar-menu-button" href="{{ route('admin.about-lining.index') }}">
-                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">business_center</i>
-                        <span class="sidebar-menu-text">Lapisan Bisnis</span>
-                    </a>
-                </li>
                 <li class="sidebar-menu-item {{ $idh=='tentang-kami/tujuan'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.objective.index') }}">
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">beenhere</i>
