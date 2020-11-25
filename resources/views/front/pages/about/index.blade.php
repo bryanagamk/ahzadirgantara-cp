@@ -40,14 +40,14 @@
                 </div>
                 <div class="my-4 leading-extra-relaxed">
                     <h3 class="font-bold mb-1">Vission</h3>
-                    <p>To be a preferrence repair facility in Indonesia.</p>
+                    <p>{{ $vission->content }}</p>
                 </div>
                 <div class="my-4 leading-extra-relaxed">
                     <h3 class="font-bold mb-1">Mission</h3>
                     <ul class="disc-jumbo text-justify">
-                        <li class="pl-3 ml-4">We continually improve our commitment to our customers by providing extraordinary expections, developing our team professionalism and giving back to our employees as one of most important assets.</li>
-                        <li class="pl-3 ml-4">We continually improve safety, security, efficiency, and responsibility for the community and environtment.</li>
-                        <li class="pl-3 ml-4">We continually improve the quality and the competency of company team members, facilities and other resorces.</li>
+                        @foreach ($mission as $item)
+                            <li class="pl-3 ml-4">{{ $item->content }}</li>
+                        @endforeach
                     </ul>
                 </div>
             </div>
