@@ -153,6 +153,12 @@
                         <span class="sidebar-menu-text">Konfigurasi</span>
                     </a>
                 </li>
+                <li class="sidebar-menu-item {{ $idh=='setup'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.setup.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">blur_circular</i>
+                        <span class="sidebar-menu-text">Setup</span>
+                    </a>
+                </li>
                 <li class="sidebar-menu-item {{ $idh=='data-penerima'?'active open':'' }}">
                     <a class="sidebar-menu-button" href="{{ route('admin.recipient.index') }}">
                         <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">class</i>

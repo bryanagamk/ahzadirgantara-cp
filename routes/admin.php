@@ -714,6 +714,14 @@ Route::group(['middleware' => ['auth:admin']], function()
         ]);
     });
 
+    Route::group(['prefix' => 'setup'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'ConfigController@setup',
+            'as' => 'admin.setup.index'
+        ]);
+    });
+
     Route::group(['prefix' => 'data-pesan'], function ()
     {
         Route::get('/', [

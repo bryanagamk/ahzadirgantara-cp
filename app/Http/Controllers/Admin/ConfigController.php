@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Config;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -97,5 +98,12 @@ class ConfigController extends Controller
         Cache::forget($config->key);
 
         return redirect()->route('admin.config.index', ['update_status' => 'success']);
+    }
+
+    public function setup()
+    {
+        Artisan::call('key:generate');
+        Artisan::call('storage:link');
+        return "Berhasil";
     }
 }
