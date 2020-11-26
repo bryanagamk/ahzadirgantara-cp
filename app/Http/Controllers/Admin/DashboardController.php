@@ -23,7 +23,12 @@ class DashboardController extends Controller
 
     public function index()
     {
-        $count = [];
+        $count = [
+            'service' => DB::table('tbl_service')->count(),
+            'customer' => DB::table('tbl_customer')->count(),
+            'tools' => DB::table('tbl_tools')->count(),
+            'facility' => DB::table('tbl_facility')->count(),
+        ];
 
         $data = [
             'app' => $this->app,
