@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
+use App\Models\CP;
 use App\Models\Message;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -18,6 +19,7 @@ class ContactController extends Controller
         $data = [
             'idh' => $this->idh,
             'title' => $this->title,
+            'cp' => CP::get(),
         ];
 
         return view('front.pages.contact.index', $data);

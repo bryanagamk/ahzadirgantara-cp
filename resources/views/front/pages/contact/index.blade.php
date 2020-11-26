@@ -71,9 +71,13 @@
                         <h1 class="font-bold text-2-3xl pl-16 ml-4">Contact Person</h1>
                     </div>
                     <div class="my-4 leading-extra-relaxed">
-                        agussetiawan@ahzadirgantara.com <br>
-                        indah.nurniati@ahzadirgantara.com <br>
-                        www.ahzadirgantara.com
+                        @foreach ($cp as $item)
+                            <div class="cp-item mb-4">
+                                <div class="font-medium">{{ $item->name }}</div>
+                                <div><a href="mailto:{{ $item->email }}">{{ $item->email }}</a></div>
+                                <div><a href="tel:{{ $item->phone }}">{{ $item->phone }}</a></div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="mb-16">

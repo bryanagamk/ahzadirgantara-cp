@@ -12,7 +12,7 @@
 </section>
 <section class="about-about">
     <div class="container mx-auto py-16">
-        <div class="bg-secondary-1 px-10 md:px-16 lg:px-20 xl:px-40 py-16 text-center">
+        <div class="bg-secondary-1 px-10 md:px-16 lg:px-20 xl:px-40 py-16 text-center" id="about">
             <h1 class="text-2-3xl font-bold mb-10">Ahza Dirgantara</h1>
             <p class="text-justify text-center leading-extra-relaxed" style="text-align-last: center">PT Ahza Dirgantara (AD) was established in Surabaya based on Deed Donna Cyntia Dewi, S.H., M.Kn, No.02 26 juni 2013. The Company commenced commercial operations in Juli 2013. Because it is a new company, PT Ahza Dirgantara is growing aggressively with continue to make important break throughs that deliver company as a key player who is taken into account competitors in the business Maintenance and Supporting Services Provider. Now, through one (1) head office is located in Sidoarjo PT Ahza Dirgantara ready Maintenance Services and Supporting serve thoroughly Provider (one stop services) and satisfactory, including the best services that alert to establish of company operation, PT Ahza Dirgantara has been proceed goverment legal aspect</p>
             <ul class="my-8 about-list">
@@ -103,7 +103,7 @@
         </div>
     </div>
 </section>
-<section class="about-vms">
+<section class="about-vms" id="structure">
     <div class="container mx-auto py-10 text-center">
         <h1 class="text-2-3xl font-bold mb-5">Structure Organization</h1>
         <div class="h-40 sm:h-80 md:h-100 lg:h-160 mb-10">

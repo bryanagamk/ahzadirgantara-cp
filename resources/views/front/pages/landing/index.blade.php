@@ -62,12 +62,18 @@
 <section class="py-16 customer-section">
     <div class="container mx-auto text-center">
         <h1 class="text-3xl font-bold mb-10">Customers</h1>
-        <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
-            @foreach ($customer as $item)
-                <div class="h-40 p-1 item-customer overflow-hidden">
-                    <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 h-full w-full object-cover">
-                </div>
-            @endforeach
+        <div id="splide-customer" class="splide container relative px-8 lg:px-0">
+            <div class="splide__track">
+                <ul class="splide__list">
+                    @foreach ($customer as $item)
+                        <li class="splide__slide">
+                            <div class="h-40 p-1 item-customer overflow-hidden">
+                                <img src="/storage/images/customer/{{ $item->logo }}" alt="{{ $item->name }}" class="duration-300 h-full w-full object-cover">
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
     </div>
 </section>
@@ -106,7 +112,7 @@
         }
 
         new Splide('#splide-service', {
-            autoplay: true,
+            autoplay: false,
             breakpoints: {
                 1280: {
                     perPage: 3,
@@ -122,6 +128,34 @@
             interval: 5000,
             lazyLoad: 'nearby',
             perPage: 3,
+            arrows: false,
+            pagination: false,
+            rewind: true,
+        }).mount();
+
+        new Splide('#splide-customer', {
+            autoplay: true,
+            breakpoints: {
+                1280: {
+                    perPage: 8,
+                },
+                768: {
+                    perPage: 6,
+                },
+                640: {
+                    perPage: 4,
+                },
+                425: {
+                    perPage: 3,
+                },
+                375: {
+                    perPage: 2,
+                }
+            },
+            gap: '0px',
+            interval: 2000,
+            lazyLoad: 'nearby',
+            perPage: 8,
             arrows: false,
             pagination: false,
             rewind: true,
