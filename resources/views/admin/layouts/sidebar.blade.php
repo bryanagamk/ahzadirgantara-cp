@@ -131,6 +131,12 @@
                         <span class="sidebar-menu-text">Pesan</span>
                     </a>
                 </li>
+                <li class="sidebar-menu-item {{ $idh=='data-contact-person'?'active open':'' }}">
+                    <a class="sidebar-menu-button" href="{{ route('admin.cp.index') }}">
+                        <i class="sidebar-menu-icon sidebar-menu-icon--left material-icons">contact_phone</i>
+                        <span class="sidebar-menu-text">Contact Person</span>
+                    </a>
+                </li>
             </ul>
 
             <div class="sidebar-heading sidebar-m-t" id="sidebar-utilitas">Utilitas</div>

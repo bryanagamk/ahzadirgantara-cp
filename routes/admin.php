@@ -741,4 +741,40 @@ Route::group(['middleware' => ['auth:admin']], function()
             'as' => 'admin.message.view'
         ]);
     });
+
+    Route::group(['prefix' => 'data-cp'], function ()
+    {
+        Route::get('/', [
+            'uses' => 'CPController@index',
+            'as' => 'admin.cp.index'
+        ]);
+        Route::get('/datatable', [
+            'uses' => 'CPController@get_datatable',
+            'as' => 'admin.cp.dt'
+        ]);
+        Route::get('/add', [
+            'uses' => 'CPController@create',
+            'as' => 'admin.cp.add'
+        ]);
+        Route::post('/store', [
+            'uses' => 'CPController@store',
+            'as' => 'admin.cp.store'
+        ]);
+        Route::get('/edit/{id}', [
+            'uses' => 'CPController@edit',
+            'as' => 'admin.cp.edit'
+        ]);
+        Route::post('/update/{id}', [
+            'uses' => 'CPController@update',
+            'as' => 'admin.cp.update'
+        ]);
+        Route::post('/delete', [
+            'uses' => 'CPController@destroy',
+            'as' => 'admin.cp.delete'
+        ]);
+        Route::get('/view/{id}', [
+            'uses' => 'CPController@show',
+            'as' => 'admin.cp.view'
+        ]);
+    });
 });
