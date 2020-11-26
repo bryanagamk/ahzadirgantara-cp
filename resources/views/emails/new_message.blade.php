@@ -10,6 +10,4 @@
 **Message** :  {{-- line break --}}
 {{ $message }}  {{-- line break --}}
 
-Sincerely,  {{-- line break --}}
-PT. Lokatara Karya Indonesia.
 @endcomponent

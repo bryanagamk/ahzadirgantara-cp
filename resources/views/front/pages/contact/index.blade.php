@@ -37,10 +37,14 @@
                             <textarea class="appearance-none border w-full py-5 px-4 h-80 min-h-full max-h-full text-gray-700 focus:outline-none focus:shadow-outline" name="message" id="message" rows="12" placeholder="Message" required>{{ old('message') }}</textarea>
                         </div>
                     </div>
-                    <div class="mb-4 flex">
-                        <div class="w-full text-right px-2">
-                            <button type="submit" class="appearance-none border w-full lg:w-64 py-5 px-4">CONTACT US <span class="fa fa-long-arrow-right ml-3"></span></button>
+                    <div class="mb-4 flex flex-col xl:flex-row justify-between px-2">
+                        <div class="recaptcha">
+                            @if( $errors->first('g-recaptcha-response') )
+                                <p class="text-primary font-medium mb-2">{{ $errors->first('g-recaptcha-response') }}</p>
+                            @endif
+                            {!! NoCaptcha::display() !!}
                         </div>
+                        <button type="submit" class="appearance-none border w-full mt-3 xl:mt-0 xl:w-64 py-5 px-4">CONTACT US <span class="fa fa-long-arrow-right ml-3"></span></button>
                     </div>
                 </form>
             </div>
@@ -87,6 +91,19 @@
         </div>
     </div>
 </section>
+
+@if(session('status')=='success')
+    <script>
+        alert('Thanks for contacting us, wait for further information from us.')
+    </script>
+@endif
+
+@if(count($errors)>0)
+    <script>
+        alert('An error occurred while processing your request.')
+    </script>
+@endif
+
 @endsection
 
 @section('css')
@@ -99,6 +116,7 @@
 @endsection
 
 @section('js')
+    {!! NoCaptcha::renderJs() !!}
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB2tIPFaRVvWncS_W7jNkNQ1Mvgvk4sPs0&callback=initMap&libraries=&v=weekly" defer></script>
     <script>
         function scrollToTop(){
