@@ -120,7 +120,7 @@
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB2tIPFaRVvWncS_W7jNkNQ1Mvgvk4sPs0&callback=initMap&libraries=&v=weekly" defer></script>
     <script>
         function scrollToTop(){
-            skrolto('.about-main-section')
+            skrolto('.contact-main-section')
         }
 
         function doSomething(scroll_pos) {
