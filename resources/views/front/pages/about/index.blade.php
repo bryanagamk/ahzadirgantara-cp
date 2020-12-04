@@ -109,9 +109,6 @@
         <div class="h-40 sm:h-80 md:h-100 lg:h-160 mb-10">
             <img src="{{ frontend('images/about/structure-1.jpg') }}" alt="Structure Organization" class="h-full w-full object-cover">
         </div>
-        <div class="mb-10">
-            <img src="{{ frontend('images/about/structure-2.jpg') }}" alt="Structure Organization" class="h-auto w-full object-cover">
-        </div>
     </div>
 </section>
 @endsection

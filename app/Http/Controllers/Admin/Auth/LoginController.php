@@ -26,7 +26,6 @@ class LoginController extends Controller
     public function showLoginForm()
     {
         $logo = File::exists(public_path('storage/app_logo.png'));
-        $logo = false;
         return view('admin.auth.login', [
             'logo' => $logo
         ]);
