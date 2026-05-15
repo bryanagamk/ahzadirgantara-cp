@@ -14,7 +14,7 @@ class LandingController extends Controller
 
     public function index()
     {
-        $service = Service::get();
+        $service = Service::orderBy('id_service', 'asc')->get();
         $why = Why::get();
         $customer = Customer::get();
 

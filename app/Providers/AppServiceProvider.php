@@ -26,8 +26,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        // Force generating https in url helper
-        URL::forceScheme('https');
+        if (config('database.default') === 'pgsql') {
+            $seconds = config('database.connections.pgsql.connect_timeout');
+            if ($seconds !== null && $seconds !== '') {
+                putenv('PGCONNECT_TIMEOUT='.(int) $seconds);
+            }
+        }
+
+        // if (filter_var(env('FORCE_HTTPS', false), FILTER_VALIDATE_BOOLEAN)) {
+        //     URL::forceScheme('https');
+        // }
 
         // Add blade custom conditions
         Blade::if('env', function ($environment) {

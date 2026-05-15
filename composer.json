@@ -8,32 +8,33 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^7.3|^8.0",
+        "php": "^8.1",
         "anhskohbo/no-captcha": "^3.3",
-        "fideloper/proxy": "^4.4",
-        "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^7.0.1",
         "intervention/image": "^2.5",
-        "laravel/framework": "^8.12",
+        "laravel/framework": "^10.48",
         "laravel/tinker": "^2.5",
-        "laravel/ui": "^3.0",
-        "sentry/sentry-laravel": "^2.1",
-        "spatie/laravel-tags": "^3.0",
-        "unisharp/laravel-filemanager": "dev-master",
-        "yajra/laravel-datatables-oracle": "~9.0"
+        "laravel/ui": "^4.5",
+        "sentry/sentry-laravel": "^3.8",
+        "spatie/laravel-tags": "^4.11",
+        "unisharp/laravel-filemanager": "^2.10.1",
+        "yajra/laravel-datatables-oracle": "^10.11"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^3.5",
-        "facade/ignition": "^2.5",
         "fakerphp/faker": "^1.9.1",
         "mockery/mockery": "^1.4.2",
-        "nunomaduro/collision": "^5.0",
-        "phpunit/phpunit": "^9.3.3"
+        "nunomaduro/collision": "^7.10",
+        "spatie/laravel-ignition": "^2.9",
+        "phpunit/phpunit": "^10.5"
     },
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
     },
     "extra": {
         "laravel": {

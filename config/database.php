@@ -76,6 +76,8 @@ return [
             'prefix_indexes' => true,
             'schema' => 'public',
             'sslmode' => 'prefer',
+            // libpq: fail fast instead of hanging until PHP max_execution_time (used in AppServiceProvider)
+            'connect_timeout' => env('DB_CONNECT_TIMEOUT', 10),
         ],
 
         'sqlsrv' => [

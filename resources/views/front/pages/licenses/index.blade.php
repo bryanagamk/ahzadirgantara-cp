@@ -24,7 +24,7 @@
                 <h1 class="font-bold text-2xl text-center py-5">{{ $item->name }}</h1>
                 <div class="w-full" style="max-height: 1000px; overflow-y: auto">
                     @foreach ($item->detail as $detail)
-                        <img src="/storage/images/approval/{{ $detail->image }}" alt="{{ $item->name }}" class="w-full object-contain">
+                        <img src="{{ asset('storage/images/approval/' . $detail->image) }}" alt="{{ $item->name }}" class="w-full object-contain">
                     @endforeach
                 </div>
             </div>
